@@ -1,0 +1,1005 @@
+@import "tailwindcss/theme.css";
+@import "tailwindcss/preflight.css";
+
+/* Pindai class Tailwind di seluruh template PHP. */
+@source "../../*.php";
+@source "../../inc/**/*.php";
+@source "../../templates/**/*.php";
+@source "../../template-parts/**/*.php";
+@source "../../patterns/**/*.php";
+@source "../js/**/*.js";
+
+/* Dark mode memakai class .dark pada <html>. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+	--font-sans: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+	--font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+
+	--color-canvas: var(--simpel-color-base);
+	--color-surface: var(--simpel-color-surface);
+	--color-ink: var(--simpel-color-ink);
+	--color-contrast: var(--simpel-color-contrast);
+	--color-muted: var(--simpel-color-muted);
+	--color-line: var(--simpel-color-line);
+	--color-accent: var(--simpel-color-accent);
+	--color-accent-soft: var(--simpel-color-accent-soft);
+	--color-accent-contrast: var(--simpel-color-accent-contrast);
+}
+
+/* ---------------------------------------------------------------
+ * Variabel warna.
+ * Nilai --simpel-light-* dan --simpel-dark-* dapat ditimpa oleh
+ * Customizer tanpa merusak mekanisme dark mode.
+ * ------------------------------------------------------------ */
+
+	:root {
+		--simpel-color-accent: var(--simpel-accent, #1e73be);
+		--simpel-color-accent-contrast: #ffffff;
+		--simpel-color-base: var(--simpel-light-base, #ffffff);
+		--simpel-color-surface: var(--simpel-light-surface, #f7f7f7);
+		--simpel-color-ink: var(--simpel-light-ink, #222222);
+		--simpel-color-contrast: var(--simpel-light-contrast, #222222);
+		--simpel-color-muted: var(--simpel-light-muted, #666666);
+		--simpel-color-line: var(--simpel-light-line, #e6e6e6);
+		--simpel-color-accent-soft: color-mix(in oklab, var(--simpel-color-accent) 12%, #ffffff);
+		color-scheme: light;
+	}
+
+	.dark {
+		--simpel-color-base: var(--simpel-dark-base, #0b1220);
+		--simpel-color-surface: var(--simpel-dark-surface, #111a2c);
+		--simpel-color-ink: var(--simpel-dark-ink, #cbd5e1);
+		--simpel-color-contrast: var(--simpel-dark-contrast, #f8fafc);
+		--simpel-color-muted: var(--simpel-dark-muted, #94a3b8);
+		--simpel-color-line: var(--simpel-dark-line, #26344d);
+		--simpel-color-accent-soft: color-mix(in oklab, var(--simpel-color-accent) 24%, #0b1220);
+		color-scheme: dark;
+	}
+
+	html {
+		-webkit-text-size-adjust: 100%;
+		scroll-behavior: smooth;
+		scroll-padding-top: 6rem;
+	}
+
+	body {
+		@apply bg-canvas font-sans text-[1.0625rem] leading-[1.75] text-ink antialiased;
+		text-rendering: optimizeLegibility;
+	}
+
+	h1, h2, h3, h4, h5, h6 {
+		@apply font-bold text-contrast;
+		line-height: 1.2;
+		text-wrap: balance;
+	}
+
+	h1 { @apply text-4xl sm:text-5xl; }
+	h2 { @apply text-3xl; }
+	h3 { @apply text-2xl; }
+	h4 { @apply text-xl; }
+	h5 { @apply text-lg; }
+	h6 { @apply text-base; }
+
+	a {
+		@apply text-accent underline-offset-2 transition-colors;
+	}
+
+	a:hover {
+		@apply underline;
+	}
+
+	:focus-visible {
+		@apply outline-2 outline-offset-2 outline-accent;
+	}
+
+	::selection {
+		@apply bg-accent text-white;
+	}
+
+	img, svg, video, canvas {
+		@apply h-auto max-w-full;
+	}
+
+	img {
+		@apply align-middle;
+	}
+
+	hr {
+		@apply my-10 border-0 border-t border-line;
+	}
+
+	table {
+		@apply w-full border-collapse text-sm;
+	}
+
+	th, td {
+		@apply border border-line px-3 py-2 text-left align-top;
+	}
+
+	th {
+		@apply bg-surface font-semibold text-contrast;
+	}
+
+	pre, code, kbd, samp {
+		@apply font-mono text-[0.9em];
+	}
+
+	pre {
+		@apply overflow-x-auto rounded-xl bg-contrast p-4 text-sm text-canvas;
+	}
+
+	:not(pre) > code {
+		@apply rounded bg-surface px-1.5 py-0.5 text-ink;
+	}
+
+	blockquote {
+		@apply my-6 border-l-4 border-accent pl-5 text-lg italic text-ink;
+	}
+
+	figcaption,
+	.wp-element-caption {
+		@apply mt-2 text-center text-sm text-muted;
+	}
+
+	/* Class bawaan WordPress. */
+	.alignleft {
+		@apply float-left mr-6 mb-4;
+	}
+
+	.alignright {
+		@apply float-right ml-6 mb-4;
+	}
+
+	.aligncenter {
+		@apply mx-auto block;
+	}
+
+	.screen-reader-text {
+		position: absolute !important;
+		width: 1px;
+		height: 1px;
+		margin: -1px;
+		padding: 0;
+		overflow: hidden;
+		clip: rect(0, 0, 0, 0);
+		white-space: nowrap;
+		border: 0;
+	}
+
+	.screen-reader-text:focus {
+		position: fixed !important;
+		top: 0.75rem;
+		left: 0.75rem;
+		z-index: 100000;
+		width: auto;
+		height: auto;
+		padding: 0.75rem 1.25rem;
+		clip: auto;
+		white-space: normal;
+		@apply rounded-lg bg-accent text-white no-underline shadow-lg;
+	}
+
+	.sticky {
+		display: block;
+	}
+
+	.bypostauthor {
+		display: block;
+	}
+
+
+/* ---------------------------------------------------------------
+ * Komponen.
+ * ------------------------------------------------------------ */
+
+	.container-page {
+		@apply mx-auto w-full px-4 sm:px-6 lg:px-8;
+		max-width: var(--simpel-container, 75rem);
+	}
+
+	/* Header & navigasi */
+	.site-header {
+		@apply border-b border-line bg-canvas;
+	}
+
+	.site-header.is-sticky {
+		@apply sticky top-0 z-40;
+	}
+
+	/* Saat login, admin bar WordPress menutupi bagian atas viewport. */
+	body.admin-bar .site-header.is-sticky {
+		top: 32px;
+	}
+
+	@media screen and (max-width: 782px) {
+		body.admin-bar .site-header.is-sticky {
+			top: 46px;
+		}
+	}
+
+	.header-inner {
+		@apply flex h-[4.5rem] items-center gap-4;
+	}
+
+	.site-branding {
+		@apply flex shrink-0 items-center gap-3;
+	}
+
+	.custom-logo {
+		@apply h-9 w-auto;
+	}
+
+	.site-title {
+		@apply m-0 text-[1.5rem] font-bold leading-tight tracking-tight;
+	}
+
+	.site-title a {
+		@apply text-contrast no-underline;
+	}
+
+	.site-description {
+		@apply m-0 text-[0.8125rem] text-muted;
+	}
+
+	.header-actions {
+		@apply ml-4 flex items-center gap-1;
+	}
+
+	.icon-button {
+		@apply inline-flex h-9 w-9 items-center justify-center rounded text-ink transition-colors hover:text-accent;
+	}
+
+	.icon-button svg {
+		@apply h-5 w-5;
+	}
+
+	.icon-button .icon-sun {
+		display: none;
+	}
+
+	.dark .icon-button .icon-sun {
+		display: block;
+	}
+
+	.dark .icon-button .icon-moon {
+		display: none;
+	}
+
+	.menu-toggle .icon-close {
+		display: none;
+	}
+
+	.menu-toggle {
+		display: none;
+	}
+
+	@media (max-width: 767.98px) {
+		.menu-toggle {
+			display: inline-flex;
+		}
+
+		.header-actions {
+			margin-left: auto;
+		}
+	}
+
+	.menu-toggle[aria-expanded="true"] .icon-menu {
+		display: none;
+	}
+
+	.menu-toggle[aria-expanded="true"] .icon-close {
+		display: block;
+	}
+
+	/* Navigasi utama */
+	.main-navigation {
+		@apply hidden md:ml-auto md:block;
+	}
+
+	.nav-list {
+		@apply m-0 flex list-none items-center gap-1 p-0;
+	}
+
+	.nav-list li {
+		@apply relative;
+	}
+
+	.nav-list a {
+		@apply block px-3 py-2 text-[0.9375rem] font-normal text-ink no-underline transition-colors;
+	}
+
+	.nav-list a:hover,
+	.nav-list .current-menu-item > a,
+	.nav-list .current-menu-ancestor > a {
+		@apply text-accent;
+	}
+
+	.nav-list .sub-menu {
+		@apply absolute left-0 top-full z-50 m-0 min-w-52 list-none rounded-md border border-line bg-canvas p-2 opacity-0 shadow-lg;
+		visibility: hidden;
+		transform: translateY(0.35rem);
+		transition: opacity 0.15s ease, transform 0.15s ease, visibility 0.15s;
+	}
+
+	.nav-list li:hover > .sub-menu,
+	.nav-list li:focus-within > .sub-menu {
+		@apply opacity-100;
+		visibility: visible;
+		transform: translateY(0);
+	}
+
+	.nav-list .sub-menu a {
+		@apply whitespace-nowrap py-2;
+	}
+
+	/* Menu mobile */
+	.mobile-navigation {
+		@apply border-t border-line bg-canvas md:hidden;
+	}
+
+	.mobile-navigation[hidden] {
+		display: none;
+	}
+
+	.mobile-nav-list {
+		@apply m-0 list-none space-y-1 p-0 py-4;
+	}
+
+	.mobile-nav-list a {
+		@apply block px-3 py-2.5 text-base font-normal text-ink no-underline hover:text-accent;
+	}
+
+	.mobile-nav-list .sub-menu {
+		@apply mt-1 ml-2 list-none space-y-1 border-l border-line pl-3;
+	}
+
+	.mobile-nav-list .current-menu-item > a {
+		@apply text-accent;
+	}
+
+	/* Tombol */
+	.btn {
+		@apply inline-flex items-center justify-center gap-2 rounded bg-accent px-5 py-2.5 text-sm font-medium text-white no-underline transition hover:opacity-90;
+	}
+
+	.btn:hover {
+		@apply no-underline;
+	}
+
+	.btn-outline {
+		@apply border border-line bg-canvas text-ink hover:border-accent hover:bg-surface hover:text-accent;
+	}
+
+	.btn-ghost {
+		@apply bg-transparent text-accent hover:bg-accent-soft;
+	}
+
+	.btn-sm {
+		@apply px-3 py-1.5 text-xs;
+	}
+
+	.btn-lg {
+		@apply px-6 py-3 text-base;
+	}
+
+	/* Daftar artikel (gaya GeneratePress) */
+	.post-list-item {
+		@apply mb-10 border-b border-line pb-10;
+	}
+
+	.post-list-item:last-child {
+		@apply mb-0 border-0 pb-0;
+	}
+
+	.post-list-thumb {
+		@apply mb-5 block overflow-hidden;
+	}
+
+	.post-list-thumb img {
+		@apply h-auto w-full;
+	}
+
+	.post-list-title {
+		@apply mb-2 text-[1.5rem] font-bold leading-snug;
+	}
+
+	.post-list-title a {
+		@apply text-contrast no-underline hover:text-accent;
+	}
+
+	.post-list-excerpt {
+		@apply mt-3 text-muted;
+	}
+
+	.post-list-more {
+		@apply mt-4 inline-block text-sm font-semibold text-accent no-underline hover:underline;
+	}
+
+	/* Entri */
+	.entry-header {
+		@apply mb-6;
+	}
+
+	.entry-title {
+		@apply mb-3 text-3xl leading-tight sm:text-4xl;
+	}
+
+	.entry-title a {
+		@apply text-contrast no-underline hover:text-accent;
+	}
+
+	.entry-meta {
+		@apply flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-muted;
+	}
+
+	.entry-meta a {
+		@apply text-muted no-underline hover:text-accent;
+	}
+
+	.entry-meta .sep {
+		@apply text-line;
+	}
+
+	.entry-content {
+		@apply leading-[1.75];
+	}
+
+	/* Lebar baca yang nyaman di halaman singular. */
+	.layout-main .entry-header {
+		max-width: 50rem;
+	}
+
+	.layout-main .entry-content > *:not(.alignwide):not(.alignfull) {
+		max-width: 50rem;
+		margin-inline: auto;
+	}
+
+	.layout-main .entry-content > .alignwide {
+		max-width: 100%;
+	}
+
+	.entry-content > :first-child {
+		@apply mt-0;
+	}
+
+	.entry-content > :last-child {
+		@apply mb-0;
+	}
+
+	.entry-content p,
+	.entry-content ul,
+	.entry-content ol,
+	.entry-content blockquote,
+	.entry-content figure,
+	.entry-content table,
+	.entry-content pre {
+		@apply my-6;
+	}
+
+	.entry-content h2,
+	.entry-content h3,
+	.entry-content h4 {
+		@apply mt-10 mb-4;
+	}
+
+	.entry-content ul {
+		@apply list-disc pl-6;
+	}
+
+	.entry-content ol {
+		@apply list-decimal pl-6;
+	}
+
+	.entry-content li {
+		@apply my-1.5;
+	}
+
+	.entry-content a {
+		@apply font-medium text-accent;
+	}
+
+	.entry-content img {
+		@apply max-w-full;
+	}
+
+	.entry-content .wp-block-image img {
+		@apply mx-auto;
+	}
+
+	.entry-content iframe {
+		@apply max-w-full;
+	}
+
+	/* Paginasi */
+	.pagination {
+		@apply mt-12 flex flex-wrap items-center justify-center gap-2;
+	}
+
+	.pagination .page-numbers {
+		@apply inline-flex h-10 min-w-10 items-center justify-center rounded border border-line bg-canvas px-3 text-sm font-medium text-ink no-underline transition hover:border-accent hover:text-accent;
+	}
+
+	.pagination .page-numbers.current {
+		@apply border-accent bg-accent text-white;
+	}
+
+	.pagination .page-numbers.dots {
+		@apply border-transparent bg-transparent;
+	}
+
+	/* Breadcrumb */
+	.breadcrumb {
+		@apply mb-6 text-sm text-muted;
+	}
+
+	.breadcrumb-list {
+		@apply m-0 flex list-none flex-wrap items-center gap-1.5 p-0;
+	}
+
+	.breadcrumb-list li {
+		@apply inline-flex items-center gap-1.5;
+	}
+
+	.breadcrumb-list a {
+		@apply text-muted no-underline hover:text-accent;
+	}
+
+	.breadcrumb-list .separator {
+		@apply text-line;
+	}
+
+	/* Widget */
+	.widget {
+		@apply mb-10 text-[0.9375rem];
+	}
+
+	.widget:last-child {
+		@apply mb-0;
+	}
+
+	.widget-title {
+		@apply mb-4 text-xl font-semibold text-contrast;
+	}
+
+	.widget .wp-block-heading {
+		@apply mb-4 text-xl font-semibold text-contrast;
+	}
+
+	.widget .wp-block-search__label {
+		@apply sr-only;
+	}
+
+	.widget .wp-block-search__button {
+		@apply inline-flex items-center rounded bg-accent px-4 py-2 text-sm font-medium text-white;
+	}
+
+	.widget .wp-block-search__inside-wrapper {
+		@apply flex gap-2;
+	}
+
+	.widget ul {
+		@apply m-0 list-none space-y-2 p-0;
+	}
+
+	.widget ul ul {
+		@apply mt-2 ml-3;
+	}
+
+	.widget li a {
+		@apply text-ink no-underline hover:text-accent;
+	}
+
+	.widget select,
+	.widget .search-form {
+		@apply w-full;
+	}
+
+	.widget_tag_cloud .tagcloud {
+		@apply flex flex-wrap gap-2;
+	}
+
+	.widget_tag_cloud a {
+		@apply inline-block text-sm text-ink no-underline hover:text-accent;
+	}
+
+	/* Formulir */
+	.search-form {
+		@apply flex gap-2;
+	}
+
+	.search-form .search-field {
+		@apply min-w-0 flex-1;
+	}
+
+	input[type="text"],
+	input[type="email"],
+	input[type="url"],
+	input[type="password"],
+	input[type="search"],
+	input[type="number"],
+	input[type="tel"],
+	input[type="date"],
+	select,
+	textarea {
+		@apply w-full rounded border border-line bg-canvas px-3 py-2 text-sm text-ink transition-colors placeholder:text-muted focus:border-accent focus:outline-none;
+	}
+
+	textarea {
+		@apply min-h-32;
+	}
+
+	.search-submit,
+	button[type="submit"],
+	input[type="submit"] {
+		@apply inline-flex cursor-pointer items-center justify-center rounded bg-accent px-4 py-2 text-sm font-medium text-white transition hover:opacity-90;
+	}
+
+	/* Komentar */
+	.comment-list {
+		@apply m-0 list-none p-0;
+	}
+
+	.comment-list .children {
+		@apply mt-6 ml-0 list-none space-y-6 border-l border-line pl-6 sm:ml-6;
+	}
+
+	.comment-body {
+		@apply text-sm;
+	}
+
+	.comment-meta {
+		@apply mb-2 flex flex-wrap items-center gap-2 text-xs text-muted;
+	}
+
+	.comment-author {
+		@apply flex items-center gap-2 font-semibold text-contrast;
+	}
+
+	.comment-author .avatar {
+		@apply rounded-full;
+	}
+
+	.comment-content {
+		@apply mt-2;
+	}
+
+	.comment-content p:last-child {
+		@apply mb-0;
+	}
+
+	.comment-reply-link {
+		@apply text-xs font-semibold text-accent no-underline;
+	}
+
+	.comment-form {
+		@apply grid gap-4;
+	}
+
+	.comment-form p {
+		@apply m-0;
+	}
+
+	.comment-form label {
+		@apply mb-1 block text-sm font-medium text-ink;
+	}
+
+	.comment-form .comment-form-cookies-consent {
+		@apply flex items-center gap-2 text-sm;
+	}
+
+	.comment-form .comment-form-cookies-consent label {
+		@apply mb-0;
+	}
+
+	.comment-form .comment-form-cookies-consent input {
+		@apply h-4 w-4;
+	}
+
+	/* Footer */
+	.site-footer {
+		@apply mt-16 border-t border-line bg-canvas;
+	}
+
+	.footer-widgets {
+		@apply grid gap-8 py-12 sm:grid-cols-2;
+	}
+
+	.footer-widgets.footer-cols-1 {
+		@apply sm:grid-cols-1;
+	}
+
+	.footer-widgets.footer-cols-3 {
+		@apply sm:grid-cols-2 md:grid-cols-3;
+	}
+
+	.footer-widgets.footer-cols-4 {
+		@apply sm:grid-cols-2 md:grid-cols-4;
+	}
+
+	.footer-bottom {
+		@apply flex flex-col items-center justify-between gap-3 border-t border-line py-6 text-sm text-muted sm:flex-row;
+	}
+
+	.footer-bottom a {
+		@apply text-muted no-underline hover:text-accent;
+	}
+
+	/* Tata letak dengan sidebar */
+	.layout {
+		@apply grid gap-10;
+	}
+
+	@media (min-width: 768px) {
+		.layout--sidebar {
+			grid-template-columns: minmax(0, 1fr) 18.75rem;
+		}
+
+		.layout--sidebar-left {
+			grid-template-columns: 18.75rem minmax(0, 1fr);
+		}
+
+		.layout--sidebar-left .layout-aside {
+			order: -1;
+		}
+	}
+
+	/* Kembali ke atas */
+	.back-to-top {
+		@apply fixed bottom-6 right-6 z-40 inline-flex h-11 w-11 items-center justify-center rounded-full border border-line bg-canvas text-ink shadow-lg transition hover:bg-accent hover:text-white;
+		opacity: 0;
+		visibility: hidden;
+		transform: translateY(0.5rem);
+	}
+
+	.back-to-top.is-visible {
+		@apply opacity-100;
+		visibility: visible;
+		transform: translateY(0);
+	}
+
+	/* Navigasi antar postingan */
+	.post-navigation .nav-links {
+		@apply grid gap-4;
+	}
+
+	@media (min-width: 640px) {
+		.post-navigation .nav-links {
+			grid-template-columns: 1fr 1fr;
+		}
+	}
+
+	.post-navigation .nav-previous,
+	.post-navigation .nav-next {
+		@apply py-0;
+	}
+
+	.post-navigation .nav-next {
+		@apply text-right;
+	}
+
+	.post-navigation a {
+		@apply block text-ink no-underline hover:text-accent;
+	}
+
+	/* Blok bawaan di dalam konten */
+	.entry-content .wp-block-quote cite {
+		@apply mt-3 block text-sm not-italic text-muted;
+	}
+
+	.entry-content .wp-block-latest-posts {
+		@apply list-none pl-0;
+	}
+
+	.entry-content .wp-block-latest-posts li {
+		@apply border-b border-line pb-3;
+	}
+
+	.entry-content .wp-block-latest-posts li:last-child {
+		@apply border-0 pb-0;
+	}
+
+	.entry-content .wp-block-buttons {
+		@apply flex flex-wrap gap-3;
+	}
+
+	.entry-content .wp-block-button__link {
+		@apply no-underline;
+	}
+
+	.entry-content .wp-block-group {
+		@apply py-0;
+	}
+
+	.entry-content .wp-block-columns {
+		@apply gap-6;
+	}
+
+	/* Halaman landing */
+	.landing-page > .entry > .entry-content > .wp-block-group.alignfull {
+		@apply py-12;
+	}
+
+	/* Status menu mobile */
+	.menu-open {
+		@apply overflow-hidden lg:overflow-auto;
+	}
+
+	/* Komentar */
+	.comment-respond {
+		@apply mt-10;
+	}
+
+	.comment-reply-title {
+		@apply mb-4 text-xl font-bold text-contrast;
+	}
+
+	/* WooCommerce dasar */
+	.woocommerce ul.products li.product {
+		@apply rounded-2xl border border-line bg-canvas p-4;
+	}
+
+	.woocommerce ul.products li.product .woocommerce-loop-product__title {
+		@apply text-base font-semibold text-contrast;
+	}
+
+	.woocommerce ul.products li.product .price {
+		@apply text-accent;
+	}
+
+	.woocommerce .button,
+	.woocommerce a.button,
+	.woocommerce button.button,
+	.woocommerce input.button {
+		@apply inline-flex items-center justify-center rounded-lg bg-accent px-4 py-2 text-sm font-semibold text-white no-underline transition hover:opacity-90;
+	}
+
+	.woocommerce .woocommerce-message,
+	.woocommerce .woocommerce-info,
+	.woocommerce .woocommerce-error {
+		@apply rounded-xl border border-line bg-surface p-4;
+	}
+
+	.woocommerce-breadcrumb {
+		@apply mb-6 text-sm text-muted;
+	}
+
+	.woocommerce span.onsale {
+		@apply rounded-full bg-accent px-2.5 py-1 text-xs font-semibold text-white;
+	}
+
+
+
+	.no-scrollbar::-webkit-scrollbar {
+		display: none;
+	}
+
+	.no-scrollbar {
+		scrollbar-width: none;
+	}
+
+	.text-pretty {
+		text-wrap: pretty;
+	}
+
+
+@media (prefers-reduced-motion: reduce) {
+	html {
+		scroll-behavior: auto;
+	}
+
+	*,
+	*::before,
+	*::after {
+		animation-duration: 0.01ms !important;
+		animation-iteration-count: 1 !important;
+		transition-duration: 0.01ms !important;
+		scroll-behavior: auto !important;
+	}
+}
+
+@media print {
+	.site-header,
+	.site-footer,
+	.sidebar,
+	.back-to-top,
+	.comment-respond {
+		display: none !important;
+	}
+}
+
+/* ---------------------------------------------------------------
+ * Penyeimbang CSS global WordPress.
+ *
+ * WordPress mencetak style theme.json tanpa cascade layer, sehingga
+ * aturan seperti warna body dan heading bersifat statis. Override di
+ * bawah memastikan mode gelap tetap bekerja dan utilitas tema
+ * menang atas aturan :where() bawaan WordPress.
+ * ------------------------------------------------------------ */
+html body {
+	background-color: var(--simpel-color-base);
+	color: var(--simpel-color-ink);
+}
+
+html h1,
+html h2,
+html h3,
+html h4,
+html h5,
+html h6 {
+	color: var(--simpel-color-contrast);
+}
+
+/* Warna preset blok mengikuti palet aktif saat mode gelap. */
+.dark .has-canvas-color {
+	color: var(--simpel-color-base) !important;
+}
+
+.dark .has-canvas-background-color {
+	background-color: var(--simpel-color-base) !important;
+}
+
+.dark .has-surface-color {
+	color: var(--simpel-color-surface) !important;
+}
+
+.dark .has-surface-background-color {
+	background-color: var(--simpel-color-surface) !important;
+}
+
+.dark .has-ink-color {
+	color: var(--simpel-color-ink) !important;
+}
+
+.dark .has-ink-background-color {
+	background-color: var(--simpel-color-ink) !important;
+}
+
+.dark .has-contrast-color {
+	color: var(--simpel-color-contrast) !important;
+}
+
+.dark .has-contrast-background-color {
+	background-color: var(--simpel-color-contrast) !important;
+}
+
+.dark .has-muted-color {
+	color: var(--simpel-color-muted) !important;
+}
+
+.dark .has-line-color {
+	color: var(--simpel-color-line) !important;
+}
+
+.dark .has-line-background-color {
+	background-color: var(--simpel-color-line) !important;
+}
+
+.dark .has-accent-soft-background-color {
+	background-color: var(--simpel-color-accent-soft) !important;
+}
+
+/* Radius dari Customizer diterapkan ke kontrol interaktif. */
+html .btn,
+html .btn-outline,
+html input[type="text"],
+html input[type="email"],
+html input[type="url"],
+html input[type="password"],
+html input[type="search"],
+html input[type="number"],
+html input[type="tel"],
+html input[type="date"],
+html select,
+html textarea,
+html .search-submit,
+html button[type="submit"],
+html input[type="submit"],
+html .pagination .page-numbers,
+html .widget .wp-block-search__button,
+html .woocommerce .button {
+	border-radius: var(--simpel-radius, 4px);
+}
+
+/* Utilitas dimuat terakhir agar menang atas komponen kustom. */
+@import "tailwindcss/utilities.css";

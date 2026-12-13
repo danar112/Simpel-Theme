@@ -1,0 +1,20 @@
+{
+  "src/css/editor.css": {
+    "file": "editor.css",
+    "src": "src/css/editor.css",
+    "isEntry": true,
+    "name": "editor",
+    "names": [
+      "editor.css"
+    ]
+  },
+  "src/js/main.js": {
+    "file": "assets/main-Bs75Plw7.js",
+    "name": "main",
+    "src": "src/js/main.js",
+    "isEntry": true,
+    "css": [
+      "assets/main-CxQw6Cm0.css"
+    ]
+  }
+}

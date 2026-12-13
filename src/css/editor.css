@@ -1,0 +1,76 @@
+/**
+ * Style editor blok agar tampilan di editor mirip frontend.
+ * Variabel warna diisi oleh inc/enqueue.php.
+ */
+
+@import "tailwindcss";
+@source "../../**/*.php";
+
+@theme {
+	--font-sans: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+
+	--color-canvas: var(--simpel-color-base);
+	--color-surface: var(--simpel-color-surface);
+	--color-ink: var(--simpel-color-ink);
+	--color-contrast: var(--simpel-color-contrast);
+	--color-muted: var(--simpel-color-muted);
+	--color-line: var(--simpel-color-line);
+	--color-accent: var(--simpel-color-accent);
+	--color-accent-soft: var(--simpel-color-accent-soft);
+}
+
+:root {
+	--simpel-color-accent: var(--simpel-accent, #1e73be);
+	--simpel-color-base: var(--simpel-light-base, #ffffff);
+	--simpel-color-surface: var(--simpel-light-surface, #f7f7f7);
+	--simpel-color-ink: var(--simpel-light-ink, #222222);
+	--simpel-color-contrast: var(--simpel-light-contrast, #222222);
+	--simpel-color-muted: var(--simpel-light-muted, #666666);
+	--simpel-color-line: var(--simpel-light-line, #e6e6e6);
+	--simpel-color-accent-soft: color-mix(in oklab, var(--simpel-color-accent) 12%, #ffffff);
+}
+
+.editor-styles-wrapper {
+	@apply bg-canvas font-sans text-base text-ink;
+}
+
+.editor-styles-wrapper .wp-block {
+	max-width: 45rem;
+}
+
+.editor-styles-wrapper .wp-block[data-align="wide"] {
+	max-width: 75rem;
+}
+
+.editor-styles-wrapper .wp-block[data-align="full"] {
+	max-width: none;
+}
+
+.editor-styles-wrapper h1,
+.editor-styles-wrapper h2,
+.editor-styles-wrapper h3,
+.editor-styles-wrapper h4,
+.editor-styles-wrapper h5,
+.editor-styles-wrapper h6 {
+	@apply font-bold text-contrast;
+}
+
+.editor-styles-wrapper a {
+	@apply text-accent;
+}
+
+.editor-styles-wrapper blockquote {
+	@apply border-l-4 border-accent pl-5 text-lg italic;
+}
+
+.editor-styles-wrapper .wp-block-quote cite {
+	@apply text-sm not-italic text-muted;
+}
+
+.editor-styles-wrapper .wp-block-button__link {
+	@apply rounded-lg bg-accent px-5 py-2.5 text-sm font-semibold text-white no-underline;
+}
+
+.editor-styles-wrapper .wp-block-separator {
+	@apply border-line;
+}

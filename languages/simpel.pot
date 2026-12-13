@@ -1,0 +1,382 @@
+# Copyright (C) 2026 badlinux
+# This file is distributed under the GNU General Public License v2 or later.
+# badlinux <https://github.com/badlinux>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Simpel 1.0.0\n"
+"Report-Msgid-Bugs-To: https://github.com/badlinux/simpel/issues\n"
+"POT-Creation-Date: 2026-12-13 16:20+0700\n"
+"PO-Revision-Date: 2026-12-13 16:20+0700\n"
+"Last-Translator: badlinux\n"
+"Language-Team: Bahasa Indonesia\n"
+"Language: id_ID\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Domain: simpel\n"
+
+#: searchform.php:12
+msgid "Cari:"
+msgstr ""
+
+#: searchform.php:18
+msgid "Cari artikel…"
+msgstr ""
+
+#: searchform.php:22
+msgid "Cari"
+msgstr ""
+
+#: template-parts/content/none.php:10
+msgid "Tidak ada konten ditemukan"
+msgstr ""
+
+#: template-parts/content/none.php:14
+msgid "Coba gunakan kata kunci lain atau periksa ejaan pencarian Anda."
+msgstr ""
+
+#: template-parts/content/none.php:16
+msgid "Belum ada konten yang dipublikasikan di sini."
+msgstr ""
+
+#. translators: %s: kata kunci pencarian.
+#: template-parts/content/archive.php:22 inc/template-tags.php:279
+#, php-format
+msgid "Hasil pencarian: %s"
+msgstr ""
+
+#: template-parts/content/list-item.php:35
+msgid "Baca selengkapnya"
+msgstr ""
+
+#: template-parts/content/single.php:56 inc/template-tags.php:351
+msgid "Sebelumnya"
+msgstr ""
+
+#: template-parts/content/single.php:57 inc/template-tags.php:352
+msgid "Berikutnya"
+msgstr ""
+
+#: template-parts/components/dark-toggle.php:14
+#: template-parts/components/dark-toggle.php:15
+msgid "Mode gelap"
+msgstr ""
+
+#: template-parts/components/back-to-top.php:9
+msgid "Kembali ke atas"
+msgstr ""
+
+#: template-parts/header/site-header.php:14
+msgid "Menu utama"
+msgstr ""
+
+#: template-parts/header/site-header.php:41
+msgid "Buka menu"
+msgstr ""
+
+#: sidebar.php:9
+msgid "Sidebar"
+msgstr ""
+
+#: inc/patterns.php:25
+msgid "Simpel"
+msgstr ""
+
+#: inc/patterns.php:26
+msgid "Pola siap pakai dari tema Simpel."
+msgstr ""
+
+#: inc/widgets.php:20
+msgid "Sidebar Utama"
+msgstr ""
+
+#: inc/widgets.php:22
+msgid "Tampil di blog, arsip, pencarian, dan halaman postingan."
+msgstr ""
+
+#. translators: %d: nomor kolom footer.
+#: inc/widgets.php:35
+#, php-format
+msgid "Footer %d"
+msgstr ""
+
+#: inc/widgets.php:39
+msgid "Kolom widget di area footer."
+msgstr ""
+
+#. translators: %s: nama penulis.
+#: inc/template-tags.php:151
+#, php-format
+msgid "oleh %s"
+msgstr ""
+
+#. translators: %d: jumlah menit.
+#: inc/template-tags.php:172
+#, php-format
+msgid "%d menit baca"
+msgstr ""
+
+#: inc/template-tags.php:209
+msgid "Beranda"
+msgstr ""
+
+#: inc/template-tags.php:219
+msgid "Blog"
+msgstr ""
+
+#: inc/template-tags.php:286 404.php:12
+msgid "Halaman tidak ditemukan"
+msgstr ""
+
+#: inc/template-tags.php:310
+msgid "Breadcrumb"
+msgstr ""
+
+#: inc/template-tags.php:353 inc/template-tags.php:354
+msgid "Navigasi halaman"
+msgstr ""
+
+#: inc/template-tags.php:373
+msgid "Tag:"
+msgstr ""
+
+#: inc/setup.php:56
+msgid "Menu Utama"
+msgstr ""
+
+#: inc/setup.php:57
+msgid "Menu Footer"
+msgstr ""
+
+#: inc/setup.php:277
+msgid "Cari…"
+msgstr ""
+
+#: inc/customizer.php:184
+msgid "© {year} {site}. Hak cipta dilindungi."
+msgstr ""
+
+#: inc/customizer.php:211
+msgid "Warna & Identitas"
+msgstr ""
+
+#: inc/customizer.php:217
+msgid "Warna Aksen"
+msgstr ""
+
+#: inc/customizer.php:218
+msgid "Latar Terang"
+msgstr ""
+
+#: inc/customizer.php:219
+msgid "Permukaan Terang"
+msgstr ""
+
+#: inc/customizer.php:220
+msgid "Teks Terang"
+msgstr ""
+
+#: inc/customizer.php:221
+msgid "Judul Terang"
+msgstr ""
+
+#: inc/customizer.php:222
+msgid "Teks Redup Terang"
+msgstr ""
+
+#: inc/customizer.php:223
+msgid "Garis Terang"
+msgstr ""
+
+#: inc/customizer.php:224
+msgid "Latar Gelap"
+msgstr ""
+
+#: inc/customizer.php:225
+msgid "Permukaan Gelap"
+msgstr ""
+
+#: inc/customizer.php:226
+msgid "Teks Gelap"
+msgstr ""
+
+#: inc/customizer.php:227
+msgid "Judul Gelap"
+msgstr ""
+
+#: inc/customizer.php:228
+msgid "Teks Redup Gelap"
+msgstr ""
+
+#: inc/customizer.php:229
+msgid "Garis Gelap"
+msgstr ""
+
+#: inc/customizer.php:257
+msgid "Tata Letak"
+msgstr ""
+
+#: inc/customizer.php:273
+msgid "Lebar Maksimal Kontainer (px)"
+msgstr ""
+
+#: inc/customizer.php:295
+msgid "Sudut Melengkung (px)"
+msgstr ""
+
+#: inc/customizer.php:317
+msgid "Posisi Sidebar"
+msgstr ""
+
+#: inc/customizer.php:321
+msgid "Kanan"
+msgstr ""
+
+#: inc/customizer.php:322
+msgid "Kiri"
+msgstr ""
+
+#: inc/customizer.php:323
+msgid "Tanpa sidebar"
+msgstr ""
+
+#: inc/customizer.php:329
+msgid "Header menempel saat scroll"
+msgstr ""
+
+#: inc/customizer.php:330
+msgid "Tampilkan breadcrumb"
+msgstr ""
+
+#: inc/customizer.php:331
+msgid "Tampilkan tombol kembali ke atas"
+msgstr ""
+
+#: inc/customizer.php:357
+msgid "Blog & Arsip"
+msgstr ""
+
+#: inc/customizer.php:373
+msgid "Gaya Daftar Postingan"
+msgstr ""
+
+#: inc/customizer.php:377
+msgid "Daftar artikel"
+msgstr ""
+
+#: inc/customizer.php:378
+msgid "Grid (2 kolom)"
+msgstr ""
+
+#: inc/customizer.php:384
+msgid "Tampilkan tanggal"
+msgstr ""
+
+#: inc/customizer.php:385
+msgid "Tampilkan penulis"
+msgstr ""
+
+#: inc/customizer.php:386
+msgid "Tampilkan kategori"
+msgstr ""
+
+#: inc/customizer.php:387
+msgid "Tampilkan gambar unggulan"
+msgstr ""
+
+#: inc/customizer.php:413
+msgid "Mode Gelap"
+msgstr ""
+
+#: inc/customizer.php:429
+msgid "Aktifkan tombol mode gelap"
+msgstr ""
+
+#: inc/customizer.php:446
+msgid "Mode awal"
+msgstr ""
+
+#: inc/customizer.php:450
+msgid "Ikuti pengaturan sistem"
+msgstr ""
+
+#: inc/customizer.php:451
+msgid "Terang"
+msgstr ""
+
+#: inc/customizer.php:452
+msgid "Gelap"
+msgstr ""
+
+#: inc/customizer.php:464
+msgid "Footer"
+msgstr ""
+
+#: inc/customizer.php:480
+msgid "Jumlah Kolom Widget Footer"
+msgstr ""
+
+#: inc/customizer.php:503
+msgid "Teks Footer"
+msgstr ""
+
+#: inc/customizer.php:504
+msgid "Gunakan {year} untuk tahun dan {site} untuk nama situs."
+msgstr ""
+
+#: 404.php:11
+msgid "Error 404"
+msgstr ""
+
+#: 404.php:14
+msgid ""
+"Tautan yang Anda tuju mungkin sudah dipindahkan atau tidak pernah ada. Coba "
+"pencarian di bawah."
+msgstr ""
+
+#: 404.php:22
+msgid "Kembali ke beranda"
+msgstr ""
+
+#: 404.php:37
+msgid "Artikel terbaru"
+msgstr ""
+
+#: header.php:21
+msgid "Lewati ke konten"
+msgstr ""
+
+#. translators: %s: jumlah komentar.
+#: comments.php:19
+#, php-format
+msgid "%s komentar"
+msgid_plural "%s komentar"
+msgstr[0] ""
+msgstr[1] ""
+
+#: comments.php:40
+msgid "Komentar sebelumnya"
+msgstr ""
+
+#: comments.php:41
+msgid "Komentar berikutnya"
+msgstr ""
+
+#: comments.php:49
+msgid "Komentar ditutup untuk postingan ini."
+msgstr ""
+
+#: comments.php:57
+msgid "Tinggalkan komentar"
+msgstr ""
+
+#: comments.php:58
+msgid "Kirim komentar"
+msgstr ""
+
+#: comments.php:59
+msgid "Komentar"
+msgstr ""
