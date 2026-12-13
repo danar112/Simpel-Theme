@@ -38,6 +38,8 @@ $simpel_sticky = simpel_get_option( 'sticky_header' ) ? ' is-sticky' : '';
 				class="icon-button menu-toggle"
 				aria-expanded="false"
 				aria-controls="mobile-navigation"
+				data-label-open="<?php esc_attr_e( 'Buka menu', 'simpel' ); ?>"
+				data-label-close="<?php esc_attr_e( 'Tutup menu', 'simpel' ); ?>"
 				aria-label="<?php esc_attr_e( 'Buka menu', 'simpel' ); ?>"
 			>
 				<span class="icon-menu"><?php simpel_icon( 'menu' ); ?></span>

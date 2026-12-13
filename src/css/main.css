@@ -24,7 +24,6 @@
 	--color-line: var(--simpel-color-line);
 	--color-accent: var(--simpel-color-accent);
 	--color-accent-soft: var(--simpel-color-accent-soft);
-	--color-accent-contrast: var(--simpel-color-accent-contrast);
 }
 
 /* ---------------------------------------------------------------
@@ -35,7 +34,6 @@
 
 	:root {
 		--simpel-color-accent: var(--simpel-accent, #1e73be);
-		--simpel-color-accent-contrast: #ffffff;
 		--simpel-color-base: var(--simpel-light-base, #ffffff);
 		--simpel-color-surface: var(--simpel-light-surface, #f7f7f7);
 		--simpel-color-ink: var(--simpel-light-ink, #222222);
@@ -365,22 +363,6 @@
 
 	.btn:hover {
 		@apply no-underline;
-	}
-
-	.btn-outline {
-		@apply border border-line bg-canvas text-ink hover:border-accent hover:bg-surface hover:text-accent;
-	}
-
-	.btn-ghost {
-		@apply bg-transparent text-accent hover:bg-accent-soft;
-	}
-
-	.btn-sm {
-		@apply px-3 py-1.5 text-xs;
-	}
-
-	.btn-lg {
-		@apply px-6 py-3 text-base;
 	}
 
 	/* Daftar artikel (gaya GeneratePress) */
@@ -769,11 +751,6 @@
 		}
 	}
 
-	.post-navigation .nav-previous,
-	.post-navigation .nav-next {
-		@apply py-0;
-	}
-
 	.post-navigation .nav-next {
 		@apply text-right;
 	}
@@ -868,19 +845,6 @@
 		@apply rounded-full bg-accent px-2.5 py-1 text-xs font-semibold text-white;
 	}
 
-
-
-	.no-scrollbar::-webkit-scrollbar {
-		display: none;
-	}
-
-	.no-scrollbar {
-		scrollbar-width: none;
-	}
-
-	.text-pretty {
-		text-wrap: pretty;
-	}
 
 
 @media (prefers-reduced-motion: reduce) {
@@ -981,7 +945,6 @@ html h6 {
 
 /* Radius dari Customizer diterapkan ke kontrol interaktif. */
 html .btn,
-html .btn-outline,
 html input[type="text"],
 html input[type="email"],
 html input[type="url"],

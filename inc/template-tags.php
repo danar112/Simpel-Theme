@@ -10,13 +10,13 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /**
- * Cetak ikon SVG inline (tanpa request tambahan).
+ * Bangun markup ikon SVG inline (tanpa request tambahan).
  *
  * @param string $name       Nama ikon.
  * @param string $class_name Class tambahan untuk elemen svg.
- * @return void
+ * @return string
  */
-function simpel_icon( $name, $class_name = 'h-5 w-5' ) {
+function simpel_get_icon( $name, $class_name = 'h-5 w-5' ) {
 	$icons = array(
 		'sun'      => '<circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>',
 		'moon'     => '<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>',
@@ -27,17 +27,25 @@ function simpel_icon( $name, $class_name = 'h-5 w-5' ) {
 	);
 
 	if ( ! isset( $icons[ $name ] ) ) {
-		return;
+		return '';
 	}
 
-	$svg = sprintf(
+	return sprintf(
 		'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="%1$s" aria-hidden="true" focusable="false">%2$s</svg>',
 		esc_attr( $class_name ),
 		$icons[ $name ]
 	);
+}
 
-	// Markup SVG berasal dari daftar statis di atas, bukan input pengguna.
-	echo $svg; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+/**
+ * Cetak ikon SVG inline.
+ *
+ * @param string $name       Nama ikon.
+ * @param string $class_name Class tambahan untuk elemen svg.
+ * @return void
+ */
+function simpel_icon( $name, $class_name = 'h-5 w-5' ) {
+	echo simpel_get_icon( $name, $class_name ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Markup SVG statis internal.
 }
 
 /**
@@ -90,40 +98,15 @@ function simpel_nav_fallback( $args = array() ) {
 }
 
 /**
- * Tampilkan tanggal publikasi.
- *
- * @return void
- */
-function simpel_posted_on() {
-	printf(
-		'<time class="entry-date published" datetime="%1$s">%2$s</time>',
-		esc_attr( get_the_date( DATE_W3C ) ),
-		esc_html( get_the_date() )
-	);
-}
-
-/**
- * Tampilkan nama penulis.
- *
- * @return void
- */
-function simpel_posted_by() {
-	printf(
-		'<a class="author" href="%1$s" rel="author">%2$s</a>',
-		esc_url( get_author_posts_url( get_the_author_meta( 'ID' ) ) ),
-		esc_html( get_the_author() )
-	);
-}
-
-/**
  * Estimasi waktu baca dalam menit.
  *
  * @param int|null $post_id ID postingan.
  * @return int
  */
 function simpel_reading_time( $post_id = null ) {
-	$content = get_post_field( 'post_content', $post_id ? $post_id : get_the_ID() );
-	$words   = str_word_count( wp_strip_all_tags( (string) $content ) );
+	$post_id = $post_id ? $post_id : get_the_ID();
+	$content = strip_shortcodes( (string) get_post_field( 'post_content', $post_id ) );
+	$words   = str_word_count( wp_strip_all_tags( $content ) );
 
 	return max( 1, (int) ceil( $words / 200 ) );
 }
@@ -145,13 +128,14 @@ function simpel_post_meta( $context = 'archive' ) {
 		);
 	}
 
-	if ( simpel_get_option( 'show_author' ) && '' !== trim( (string) get_the_author() ) ) {
-		$items[] = sprintf(
+	$author_name = trim( (string) get_the_author() );
+
+	if ( simpel_get_option( 'show_author' ) && '' !== $author_name ) {
+		$items[] = '<span class="meta-item">' . sprintf(
 			/* translators: %s: nama penulis. */
 			esc_html__( 'oleh %s', 'simpel' ),
-			'<a class="author" href="' . esc_url( get_author_posts_url( (int) get_the_author_meta( 'ID' ) ) ) . '" rel="author">' . esc_html( get_the_author() ) . '</a>'
-		);
-		$items[ count( $items ) - 1 ] = '<span class="meta-item">' . $items[ count( $items ) - 1 ] . '</span>';
+			'<a class="author" href="' . esc_url( get_author_posts_url( (int) get_the_author_meta( 'ID' ) ) ) . '" rel="author">' . esc_html( $author_name ) . '</a>'
+		) . '</span>';
 	}
 
 	if ( simpel_get_option( 'show_category' ) && 'post' === get_post_type() ) {
@@ -166,7 +150,7 @@ function simpel_post_meta( $context = 'archive' ) {
 		}
 	}
 
-	if ( 'single' === $context ) {
+	if ( 'single' === $context && simpel_get_option( 'show_reading_time' ) ) {
 		$items[] = '<span class="meta-item">' . sprintf(
 			/* translators: %d: jumlah menit. */
 			esc_html__( '%d menit baca', 'simpel' ),
@@ -179,17 +163,7 @@ function simpel_post_meta( $context = 'archive' ) {
 	}
 
 	echo '<div class="entry-meta">';
-
-	$last = count( $items ) - 1;
-
-	foreach ( $items as $index => $item ) {
-		echo wp_kses_post( $item );
-
-		if ( $index < $last ) {
-			echo '<span class="sep" aria-hidden="true">·</span>';
-		}
-	}
-
+	echo wp_kses_post( implode( '<span class="sep" aria-hidden="true">·</span>', $items ) );
 	echo '</div>';
 }
 

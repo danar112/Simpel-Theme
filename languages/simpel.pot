@@ -5,10 +5,10 @@
 #, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: Simpel 1.0.0\n"
+"Project-Id-Version: Simpel 1.1.0\n"
 "Report-Msgid-Bugs-To: https://github.com/badlinux/simpel/issues\n"
-"POT-Creation-Date: 2026-12-13 16:20+0700\n"
-"PO-Revision-Date: 2026-12-13 16:20+0700\n"
+"POT-Creation-Date: 2026-12-13 16:45+0700\n"
+"PO-Revision-Date: 2026-12-13 16:45+0700\n"
 "Last-Translator: badlinux\n"
 "Language-Team: Bahasa Indonesia\n"
 "Language: id_ID\n"
@@ -43,7 +43,7 @@ msgid "Belum ada konten yang dipublikasikan di sini."
 msgstr ""
 
 #. translators: %s: kata kunci pencarian.
-#: template-parts/content/archive.php:22 inc/template-tags.php:279
+#: template-parts/content/archive.php:22 inc/template-tags.php:253
 #, php-format
 msgid "Hasil pencarian: %s"
 msgstr ""
@@ -52,17 +52,22 @@ msgstr ""
 msgid "Baca selengkapnya"
 msgstr ""
 
-#: template-parts/content/single.php:56 inc/template-tags.php:351
+#: template-parts/content/single.php:56 inc/template-tags.php:325
 msgid "Sebelumnya"
 msgstr ""
 
-#: template-parts/content/single.php:57 inc/template-tags.php:352
+#: template-parts/content/single.php:57 inc/template-tags.php:326
 msgid "Berikutnya"
 msgstr ""
 
+#: template-parts/components/dark-toggle.php:13
+#: template-parts/components/dark-toggle.php:16
+#: template-parts/components/dark-toggle.php:17
+msgid "Aktifkan mode gelap"
+msgstr ""
+
 #: template-parts/components/dark-toggle.php:14
-#: template-parts/components/dark-toggle.php:15
-msgid "Mode gelap"
+msgid "Nonaktifkan mode gelap"
 msgstr ""
 
 #: template-parts/components/back-to-top.php:9
@@ -74,7 +79,12 @@ msgid "Menu utama"
 msgstr ""
 
 #: template-parts/header/site-header.php:41
+#: template-parts/header/site-header.php:43
 msgid "Buka menu"
+msgstr ""
+
+#: template-parts/header/site-header.php:42
+msgid "Tutup menu"
 msgstr ""
 
 #: sidebar.php:9
@@ -108,38 +118,38 @@ msgid "Kolom widget di area footer."
 msgstr ""
 
 #. translators: %s: nama penulis.
-#: inc/template-tags.php:151
+#: inc/template-tags.php:136
 #, php-format
 msgid "oleh %s"
 msgstr ""
 
 #. translators: %d: jumlah menit.
-#: inc/template-tags.php:172
+#: inc/template-tags.php:156
 #, php-format
 msgid "%d menit baca"
 msgstr ""
 
-#: inc/template-tags.php:209
+#: inc/template-tags.php:183
 msgid "Beranda"
 msgstr ""
 
-#: inc/template-tags.php:219
+#: inc/template-tags.php:193
 msgid "Blog"
 msgstr ""
 
-#: inc/template-tags.php:286 404.php:12
+#: inc/template-tags.php:260 404.php:12
 msgid "Halaman tidak ditemukan"
 msgstr ""
 
-#: inc/template-tags.php:310
+#: inc/template-tags.php:284
 msgid "Breadcrumb"
 msgstr ""
 
-#: inc/template-tags.php:353 inc/template-tags.php:354
+#: inc/template-tags.php:327 inc/template-tags.php:328
 msgid "Navigasi halaman"
 msgstr ""
 
-#: inc/template-tags.php:373
+#: inc/template-tags.php:347
 msgid "Tag:"
 msgstr ""
 
@@ -151,179 +161,183 @@ msgstr ""
 msgid "Menu Footer"
 msgstr ""
 
-#: inc/setup.php:277
+#: inc/setup.php:307
 msgid "Cari…"
 msgstr ""
 
-#: inc/customizer.php:184
+#: inc/customizer.php:185
 msgid "© {year} {site}. Hak cipta dilindungi."
 msgstr ""
 
-#: inc/customizer.php:211
+#: inc/customizer.php:212
 msgid "Warna & Identitas"
 msgstr ""
 
-#: inc/customizer.php:217
+#: inc/customizer.php:218
 msgid "Warna Aksen"
 msgstr ""
 
-#: inc/customizer.php:218
+#: inc/customizer.php:219
 msgid "Latar Terang"
 msgstr ""
 
-#: inc/customizer.php:219
+#: inc/customizer.php:220
 msgid "Permukaan Terang"
 msgstr ""
 
-#: inc/customizer.php:220
+#: inc/customizer.php:221
 msgid "Teks Terang"
 msgstr ""
 
-#: inc/customizer.php:221
+#: inc/customizer.php:222
 msgid "Judul Terang"
 msgstr ""
 
-#: inc/customizer.php:222
+#: inc/customizer.php:223
 msgid "Teks Redup Terang"
 msgstr ""
 
-#: inc/customizer.php:223
+#: inc/customizer.php:224
 msgid "Garis Terang"
 msgstr ""
 
-#: inc/customizer.php:224
+#: inc/customizer.php:225
 msgid "Latar Gelap"
 msgstr ""
 
-#: inc/customizer.php:225
+#: inc/customizer.php:226
 msgid "Permukaan Gelap"
 msgstr ""
 
-#: inc/customizer.php:226
+#: inc/customizer.php:227
 msgid "Teks Gelap"
 msgstr ""
 
-#: inc/customizer.php:227
+#: inc/customizer.php:228
 msgid "Judul Gelap"
 msgstr ""
 
-#: inc/customizer.php:228
+#: inc/customizer.php:229
 msgid "Teks Redup Gelap"
 msgstr ""
 
-#: inc/customizer.php:229
+#: inc/customizer.php:230
 msgid "Garis Gelap"
 msgstr ""
 
-#: inc/customizer.php:257
+#: inc/customizer.php:258
 msgid "Tata Letak"
 msgstr ""
 
-#: inc/customizer.php:273
+#: inc/customizer.php:274
 msgid "Lebar Maksimal Kontainer (px)"
 msgstr ""
 
-#: inc/customizer.php:295
+#: inc/customizer.php:296
 msgid "Sudut Melengkung (px)"
 msgstr ""
 
-#: inc/customizer.php:317
+#: inc/customizer.php:318
 msgid "Posisi Sidebar"
 msgstr ""
 
-#: inc/customizer.php:321
+#: inc/customizer.php:322
 msgid "Kanan"
 msgstr ""
 
-#: inc/customizer.php:322
+#: inc/customizer.php:323
 msgid "Kiri"
 msgstr ""
 
-#: inc/customizer.php:323
+#: inc/customizer.php:324
 msgid "Tanpa sidebar"
 msgstr ""
 
-#: inc/customizer.php:329
+#: inc/customizer.php:330
 msgid "Header menempel saat scroll"
 msgstr ""
 
-#: inc/customizer.php:330
+#: inc/customizer.php:331
 msgid "Tampilkan breadcrumb"
 msgstr ""
 
-#: inc/customizer.php:331
+#: inc/customizer.php:332
 msgid "Tampilkan tombol kembali ke atas"
 msgstr ""
 
-#: inc/customizer.php:357
+#: inc/customizer.php:358
 msgid "Blog & Arsip"
 msgstr ""
 
-#: inc/customizer.php:373
+#: inc/customizer.php:374
 msgid "Gaya Daftar Postingan"
 msgstr ""
 
-#: inc/customizer.php:377
+#: inc/customizer.php:378
 msgid "Daftar artikel"
 msgstr ""
 
-#: inc/customizer.php:378
+#: inc/customizer.php:379
 msgid "Grid (2 kolom)"
 msgstr ""
 
-#: inc/customizer.php:384
+#: inc/customizer.php:385
 msgid "Tampilkan tanggal"
 msgstr ""
 
-#: inc/customizer.php:385
+#: inc/customizer.php:386
 msgid "Tampilkan penulis"
 msgstr ""
 
-#: inc/customizer.php:386
+#: inc/customizer.php:387
 msgid "Tampilkan kategori"
 msgstr ""
 
-#: inc/customizer.php:387
+#: inc/customizer.php:388
+msgid "Tampilkan estimasi waktu baca"
+msgstr ""
+
+#: inc/customizer.php:389
 msgid "Tampilkan gambar unggulan"
 msgstr ""
 
-#: inc/customizer.php:413
+#: inc/customizer.php:415
 msgid "Mode Gelap"
 msgstr ""
 
-#: inc/customizer.php:429
+#: inc/customizer.php:431
 msgid "Aktifkan tombol mode gelap"
 msgstr ""
 
-#: inc/customizer.php:446
+#: inc/customizer.php:448
 msgid "Mode awal"
 msgstr ""
 
-#: inc/customizer.php:450
+#: inc/customizer.php:452
 msgid "Ikuti pengaturan sistem"
 msgstr ""
 
-#: inc/customizer.php:451
+#: inc/customizer.php:453
 msgid "Terang"
 msgstr ""
 
-#: inc/customizer.php:452
+#: inc/customizer.php:454
 msgid "Gelap"
 msgstr ""
 
-#: inc/customizer.php:464
+#: inc/customizer.php:466
 msgid "Footer"
 msgstr ""
 
-#: inc/customizer.php:480
+#: inc/customizer.php:482
 msgid "Jumlah Kolom Widget Footer"
 msgstr ""
 
-#: inc/customizer.php:503
+#: inc/customizer.php:505
 msgid "Teks Footer"
 msgstr ""
 
-#: inc/customizer.php:504
+#: inc/customizer.php:506
 msgid "Gunakan {year} untuk tahun dan {site} untuk nama situs."
 msgstr ""
 

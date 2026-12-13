@@ -41,6 +41,7 @@ function simpel_option_defaults() {
 		'show_date'           => true,
 		'show_author'         => true,
 		'show_category'       => true,
+		'show_reading_time'   => true,
 		'show_featured_image' => true,
 		'footer_columns'      => 3,
 		'footer_text'         => '',
@@ -384,6 +385,7 @@ function simpel_customize_register( $wp_customize ) {
 		'show_date'           => __( 'Tampilkan tanggal', 'simpel' ),
 		'show_author'         => __( 'Tampilkan penulis', 'simpel' ),
 		'show_category'       => __( 'Tampilkan kategori', 'simpel' ),
+		'show_reading_time'   => __( 'Tampilkan estimasi waktu baca', 'simpel' ),
 		'show_featured_image' => __( 'Tampilkan gambar unggulan', 'simpel' ),
 	);
 

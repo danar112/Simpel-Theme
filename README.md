@@ -2,7 +2,7 @@
 
 Tema WordPress ringan, cepat, dan mudah dimodifikasi. Dibangun sebagai **hybrid classic theme** dengan `theme.json`, Tailwind CSS v4, dan JavaScript vanilla tanpa jQuery.
 
-- **Versi:** 1.0.0
+- **Versi:** 1.1.0
 - **Text domain:** `simpel`
 - **Kebutuhan:** WordPress 6.7+, PHP 8.1+
 - **Lisensi:** GPL-2.0-or-later
@@ -11,6 +11,7 @@ Tema WordPress ringan, cepat, dan mudah dimodifikasi. Dibangun sebagai **hybrid 
 
 - Layout responsif dengan sidebar opsional (kanan, kiri, atau tanpa sidebar)
 - Daftar artikel bergaya GeneratePress: tanpa kartu, gambar penuh, meta ringkas
+- Estimasi waktu baca di postingan (bisa dimatikan dari Customizer)
 - Mode gelap dengan tombol toggle dan preferensi tersimpan
 - Breadcrumb aksesibel + JSON-LD (WebSite, BreadcrumbList, Article/WebPage)
 - Block patterns siap pakai (hero, CTA, kartu fitur, testimoni, grid artikel)
@@ -69,7 +70,7 @@ Semua opsi ada di **Tampilan → Sesuaikan (Customizer)**:
 | --- | --- |
 | Warna & Identitas | Warna aksen, warna latar/teks/garis mode terang dan gelap |
 | Tata Letak | Lebar kontainer, sudut melengkung, posisi sidebar, header sticky, breadcrumb, tombol ke atas |
-| Blog & Arsip | Gaya daftar (list/grid), tampil tanggal, penulis, kategori, gambar unggulan |
+| Blog & Arsip | Gaya daftar (list/grid), tampil tanggal, penulis, kategori, gambar unggulan, estimasi waktu baca |
 | Mode Gelap | Aktif/nonaktif, mode awal (auto/terang/gelap) |
 | Footer | Jumlah kolom widget, teks footer (`{year}` dan `{site}` otomatis diganti) |
 
@@ -126,12 +127,14 @@ Template akan muncul di pemilih template halaman.
 Prasyarat: Node.js 20.11+ dan PHP 8.1+.
 
 ```bash
-npm install          # pasang dependensi build
+npm ci               # pasang dependensi sesuai lockfile
 npm run dev          # Vite dev server (HMR)
 npm run build        # build produksi ke assets/dist/
 composer install     # alat lint PHP
 composer lint        # PHPCS WordPress Coding Standards
 ```
+
+Setiap push ke `main` dan pull request menjalankan CI GitHub Actions (PHPCS + build aset) melalui `.github/workflows/ci.yml`. Riwayat perubahan ada di `CHANGELOG.md`.
 
 ### Mode pengembangan Vite
 
@@ -152,7 +155,7 @@ Saat `SIMPEL_VITE_DEV` aktif, tema memuat aset dari `http://localhost:5173`. Jal
 - Skip link, fokus terlihat, atribut ARIA pada menu dan toggle.
 - Mendukung `prefers-reduced-motion` dan `prefers-color-scheme`.
 - Aset dimuat kondisional; skrip komentar hanya di halaman singular.
-- CSS produksi ±7,7 KB gzip, JS ±0,85 KB gzip.
+- CSS produksi ±7,5 KB gzip, JS ±1,05 KB gzip.
 - Emoji script WordPress dimatikan, gambar memakai `loading="lazy"` dan `decoding="async"`.
 
 ## Catatan pembaruan

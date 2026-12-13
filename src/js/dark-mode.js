@@ -8,6 +8,21 @@
 const STORAGE_KEY = 'simpel-color-mode';
 
 /**
+ * Ambil label tombol berdasarkan mode aktif.
+ *
+ * @param {HTMLElement} button Tombol toggle.
+ * @param {boolean}     isDark Status mode gelap.
+ * @returns {string} Label aksesibel.
+ */
+function getButtonLabel( button, isDark ) {
+	if ( isDark ) {
+		return button.dataset.labelDisable || 'Nonaktifkan mode gelap';
+	}
+
+	return button.dataset.labelEnable || 'Aktifkan mode gelap';
+}
+
+/**
  * Terapkan mode dan simpan pilihan pengguna.
  *
  * @param {'light'|'dark'} mode Mode yang dipilih.
@@ -15,7 +30,9 @@ const STORAGE_KEY = 'simpel-color-mode';
  */
 function applyMode( mode ) {
 	const root = document.documentElement;
-	root.classList.toggle( 'dark', mode === 'dark' );
+	const isDark = mode === 'dark';
+
+	root.classList.toggle( 'dark', isDark );
 	root.style.colorScheme = mode;
 
 	try {
@@ -25,7 +42,11 @@ function applyMode( mode ) {
 	}
 
 	document.querySelectorAll( '[data-simpel-dark-toggle]' ).forEach( ( button ) => {
-		button.setAttribute( 'aria-pressed', String( mode === 'dark' ) );
+		const label = getButtonLabel( button, isDark );
+
+		button.setAttribute( 'aria-pressed', String( isDark ) );
+		button.setAttribute( 'aria-label', label );
+		button.setAttribute( 'title', label );
 	} );
 }
 
@@ -40,11 +61,17 @@ export function initDarkMode() {
 		return;
 	}
 
+	const isDark = document.documentElement.classList.contains( 'dark' );
+
 	buttons.forEach( ( button ) => {
-		button.setAttribute( 'aria-pressed', String( document.documentElement.classList.contains( 'dark' ) ) );
+		const label = getButtonLabel( button, isDark );
+
+		button.setAttribute( 'aria-pressed', String( isDark ) );
+		button.setAttribute( 'aria-label', label );
+		button.setAttribute( 'title', label );
+
 		button.addEventListener( 'click', () => {
-			const isDark = document.documentElement.classList.contains( 'dark' );
-			applyMode( isDark ? 'light' : 'dark' );
+			applyMode( document.documentElement.classList.contains( 'dark' ) ? 'light' : 'dark' );
 		} );
 	} );
 }

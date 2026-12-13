@@ -190,12 +190,42 @@ function simpel_body_classes( $classes ) {
 add_filter( 'body_class', 'simpel_body_classes' );
 
 /**
- * Pastikan gambar memiliki atribut loading yang ringan.
+ * Apakah gambar termasuk thumbnail pertama pada daftar artikel.
  *
- * @param array $attr Atribut gambar.
+ * @param mixed $size Ukuran gambar.
+ * @return bool
+ */
+function simpel_is_first_list_image( $size ) {
+	if ( 'large' !== $size || ! in_the_loop() ) {
+		return false;
+	}
+
+	if ( ! is_home() && ! is_archive() && ! is_search() ) {
+		return false;
+	}
+
+	$query = $GLOBALS['wp_query'];
+
+	return isset( $query->current_post ) && 0 === (int) $query->current_post;
+}
+
+/**
+ * Atur atribut loading gambar secara kondisional.
+ *
+ * @param array  $attr       Atribut gambar.
+ * @param object $attachment Objek lampiran.
+ * @param mixed  $size       Ukuran gambar.
  * @return array
  */
-function simpel_image_loading_attr( $attr ) {
+function simpel_image_loading_attr( $attr, $attachment, $size ) {
+	if ( simpel_is_first_list_image( $size ) ) {
+		$attr['loading']       = 'eager';
+		$attr['fetchpriority'] = 'high';
+		$attr['decoding']      = 'async';
+
+		return $attr;
+	}
+
 	if ( empty( $attr['loading'] ) ) {
 		$attr['loading'] = 'lazy';
 	}
@@ -206,7 +236,7 @@ function simpel_image_loading_attr( $attr ) {
 
 	return $attr;
 }
-add_filter( 'wp_get_attachment_image_attributes', 'simpel_image_loading_attr' );
+add_filter( 'wp_get_attachment_image_attributes', 'simpel_image_loading_attr', 10, 3 );
 
 /**
  * Beri atribut fetchpriority tinggi pada gambar utama single post.
