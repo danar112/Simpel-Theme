@@ -16,7 +16,7 @@
 
 				<article id="post-<?php the_ID(); ?>" <?php post_class( 'entry' ); ?>>
 					<header class="entry-header">
-						<h1 class="entry-title"><?php the_title(); ?></h1>
+						<h1 class="entry-title"><?php echo esc_html( get_the_title() ); ?></h1>
 						<?php get_template_part( 'template-parts/components/post-meta' ); ?>
 					</header>
 
@@ -49,17 +49,19 @@
 					<?php simpel_entry_tags(); ?>
 				</article>
 
-				<div class="mt-12 border-t border-line pt-8">
-					<?php
-					the_post_navigation(
-						array(
-							'prev_text' => '<span class="block text-sm text-muted">' . esc_html__( 'Sebelumnya', 'simpel' ) . '</span><span class="mt-1 block font-medium text-contrast">%title</span>',
-							'next_text' => '<span class="block text-sm text-muted">' . esc_html__( 'Berikutnya', 'simpel' ) . '</span><span class="mt-1 block font-medium text-contrast">%title</span>',
-							'class'     => 'post-navigation',
-						)
-					);
-					?>
-				</div>
+				<?php if ( get_previous_post() || get_next_post() ) : ?>
+					<div class="mt-12 border-t border-line pt-8">
+						<?php
+						the_post_navigation(
+							array(
+								'prev_text' => '<span class="block text-sm text-muted">' . esc_html__( 'Sebelumnya', 'simpel' ) . '</span><span class="mt-1 block font-medium text-contrast">%title</span>',
+								'next_text' => '<span class="block text-sm text-muted">' . esc_html__( 'Berikutnya', 'simpel' ) . '</span><span class="mt-1 block font-medium text-contrast">%title</span>',
+								'class'     => 'post-navigation',
+							)
+						);
+						?>
+					</div>
+				<?php endif; ?>
 
 				<?php
 				if ( comments_open() || get_comments_number() ) {

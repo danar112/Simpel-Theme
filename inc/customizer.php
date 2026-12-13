@@ -186,7 +186,7 @@ function simpel_footer_text() {
 	}
 
 	$replacements = array(
-		'{year}' => gmdate( 'Y' ),
+		'{year}' => wp_date( 'Y' ),
 		'{site}' => get_bloginfo( 'name' ),
 	);
 

@@ -5,10 +5,10 @@
 #, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: Simpel 1.1.0\n"
+"Project-Id-Version: Simpel 1.1.1\n"
 "Report-Msgid-Bugs-To: https://github.com/badlinux/simpel/issues\n"
-"POT-Creation-Date: 2026-12-13 16:45+0700\n"
-"PO-Revision-Date: 2026-12-13 16:45+0700\n"
+"POT-Creation-Date: 2026-12-13 17:05+0700\n"
+"PO-Revision-Date: 2026-12-13 17:05+0700\n"
 "Last-Translator: badlinux\n"
 "Language-Team: Bahasa Indonesia\n"
 "Language: id_ID\n"
@@ -43,7 +43,7 @@ msgid "Belum ada konten yang dipublikasikan di sini."
 msgstr ""
 
 #. translators: %s: kata kunci pencarian.
-#: template-parts/content/archive.php:22 inc/template-tags.php:253
+#: template-parts/content/archive.php:22 inc/template-tags.php:256
 #, php-format
 msgid "Hasil pencarian: %s"
 msgstr ""
@@ -52,11 +52,11 @@ msgstr ""
 msgid "Baca selengkapnya"
 msgstr ""
 
-#: template-parts/content/single.php:56 inc/template-tags.php:325
+#: template-parts/content/single.php:57 inc/template-tags.php:328
 msgid "Sebelumnya"
 msgstr ""
 
-#: template-parts/content/single.php:57 inc/template-tags.php:326
+#: template-parts/content/single.php:58 inc/template-tags.php:329
 msgid "Berikutnya"
 msgstr ""
 
@@ -137,19 +137,19 @@ msgstr ""
 msgid "Blog"
 msgstr ""
 
-#: inc/template-tags.php:260 404.php:12
+#: inc/template-tags.php:263 404.php:12
 msgid "Halaman tidak ditemukan"
 msgstr ""
 
-#: inc/template-tags.php:284
+#: inc/template-tags.php:287
 msgid "Breadcrumb"
 msgstr ""
 
-#: inc/template-tags.php:327 inc/template-tags.php:328
+#: inc/template-tags.php:330 inc/template-tags.php:331
 msgid "Navigasi halaman"
 msgstr ""
 
-#: inc/template-tags.php:347
+#: inc/template-tags.php:350
 msgid "Tag:"
 msgstr ""
 
@@ -161,7 +161,7 @@ msgstr ""
 msgid "Menu Footer"
 msgstr ""
 
-#: inc/setup.php:307
+#: inc/setup.php:317
 msgid "Cari…"
 msgstr ""
 

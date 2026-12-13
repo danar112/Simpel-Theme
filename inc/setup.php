@@ -204,9 +204,9 @@ function simpel_is_first_list_image( $size ) {
 		return false;
 	}
 
-	$query = $GLOBALS['wp_query'];
+	$query = isset( $GLOBALS['wp_query'] ) ? $GLOBALS['wp_query'] : null;
 
-	return isset( $query->current_post ) && 0 === (int) $query->current_post;
+	return is_object( $query ) && isset( $query->current_post ) && 0 === (int) $query->current_post;
 }
 
 /**
@@ -271,8 +271,10 @@ add_filter( 'wp_get_attachment_image_attributes', 'simpel_featured_image_priorit
  * @return object
  */
 function simpel_exclude_theme_updates( $transient ) {
-	if ( is_object( $transient ) && isset( $transient->response['simpel'] ) ) {
-		unset( $transient->response['simpel'] );
+	$theme = get_template();
+
+	if ( is_object( $transient ) && isset( $transient->response[ $theme ] ) ) {
+		unset( $transient->response[ $theme ] );
 	}
 
 	return $transient;
@@ -287,7 +289,15 @@ add_filter( 'site_transient_update_themes', 'simpel_exclude_theme_updates' );
  * @return bool|null
  */
 function simpel_disable_auto_update( $update, $item ) {
-	if ( is_object( $item ) && isset( $item->theme ) && 'simpel' === $item->theme ) {
+	$theme = '';
+
+	if ( is_object( $item ) && isset( $item->theme ) ) {
+		$theme = $item->theme;
+	} elseif ( is_array( $item ) && isset( $item['theme'] ) ) {
+		$theme = $item['theme'];
+	}
+
+	if ( get_template() === $theme ) {
 		return false;
 	}
 
@@ -310,3 +320,15 @@ function simpel_search_block_placeholder( $content, $block ) {
 	return $content;
 }
 add_filter( 'render_block', 'simpel_search_block_placeholder', 10, 2 );
+
+/**
+ * Ganti class no-js menjadi js sebelum CSS dirender.
+ *
+ * Berfungsi juga sebagai penanda untuk fallback tanpa JavaScript.
+ *
+ * @return void
+ */
+function simpel_js_class_script() {
+	echo '<script>document.documentElement.classList.remove( "no-js" );</script>' . "\n";
+}
+add_action( 'wp_head', 'simpel_js_class_script', 0 );

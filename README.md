@@ -2,7 +2,7 @@
 
 Tema WordPress ringan, cepat, dan mudah dimodifikasi. Dibangun sebagai **hybrid classic theme** dengan `theme.json`, Tailwind CSS v4, dan JavaScript vanilla tanpa jQuery.
 
-- **Versi:** 1.1.0
+- **Versi:** 1.1.1
 - **Text domain:** `simpel`
 - **Kebutuhan:** WordPress 6.7+, PHP 8.1+
 - **Lisensi:** GPL-2.0-or-later
@@ -155,7 +155,7 @@ Saat `SIMPEL_VITE_DEV` aktif, tema memuat aset dari `http://localhost:5173`. Jal
 - Skip link, fokus terlihat, atribut ARIA pada menu dan toggle.
 - Mendukung `prefers-reduced-motion` dan `prefers-color-scheme`.
 - Aset dimuat kondisional; skrip komentar hanya di halaman singular.
-- CSS produksi ±7,5 KB gzip, JS ±1,05 KB gzip.
+- CSS produksi ±7,6 KB gzip, JS ±1,05 KB gzip.
 - Emoji script WordPress dimatikan, gambar memakai `loading="lazy"` dan `decoding="async"`.
 
 ## Catatan pembaruan

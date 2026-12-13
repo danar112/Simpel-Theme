@@ -217,13 +217,16 @@ function simpel_get_breadcrumb_items() {
 				);
 			}
 		} elseif ( 'page' !== $post_type ) {
-			$type_object = get_post_type_object( $post_type );
+			$type_object  = get_post_type_object( $post_type );
+			$archive_link = get_post_type_archive_link( $post_type );
 
-			if ( $type_object ) {
+			if ( $type_object && $archive_link ) {
 				$items[] = array(
 					'label' => $type_object->labels->name,
-					'url'   => get_post_type_archive_link( $post_type ),
+					'url'   => $archive_link,
 				);
+			} elseif ( $type_object ) {
+				$items[] = array( 'label' => $type_object->labels->name );
 			}
 		}
 

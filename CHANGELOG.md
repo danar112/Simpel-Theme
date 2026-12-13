@@ -2,6 +2,24 @@
 
 Semua perubahan penting pada tema ini dicatat di file ini.
 
+## [1.1.1] - 2026-12-13
+
+### Diperbaiki
+
+- JSON-LD di-escape dengan aman untuk konteks `<script>`.
+- Schema tidak lagi dicetak untuk konten yang dilindungi password.
+- Guard pembaruan tema memakai slug tema aktif dan mendukung objek maupun array.
+- Panel navigasi mobile dapat di-scroll dan tetap dapat diakses tanpa JavaScript.
+- Kotak navigasi postingan tidak lagi tampil kosong bila tidak ada postingan sebelumnya/berikutnya.
+- Paginasi halaman (`wp_link_pages`) ikut memakai gaya pagination yang benar.
+- Kata/URL panjang dan tabel lebar tidak lagi memicu scroll horizontal.
+- Tahun pada teks footer mengikuti zona waktu situs.
+- Breadcrumb untuk post type tanpa arsip tidak lagi membuat tautan kosong.
+
+### Diubah
+
+- Dinyatakan kompatibel hingga WordPress 7.2.
+
 ## [1.1.0] - 2026-12-13
 
 ### Ditambahkan

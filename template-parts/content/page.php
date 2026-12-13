@@ -14,7 +14,7 @@
 
 		<article id="post-<?php the_ID(); ?>" <?php post_class( 'entry mx-auto max-w-[50rem]' ); ?>>
 			<header class="entry-header">
-				<h1 class="entry-title"><?php the_title(); ?></h1>
+				<h1 class="entry-title"><?php echo esc_html( get_the_title() ); ?></h1>
 			</header>
 
 			<?php if ( has_post_thumbnail() && simpel_get_option( 'show_featured_image' ) ) : ?>

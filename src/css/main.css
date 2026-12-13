@@ -334,10 +334,28 @@
 	/* Menu mobile */
 	.mobile-navigation {
 		@apply border-t border-line bg-canvas md:hidden;
+		max-height: calc(100vh - 4.5rem);
+		max-height: calc(100dvh - 4.5rem);
+		overflow-y: auto;
+		overscroll-behavior: contain;
 	}
 
 	.mobile-navigation[hidden] {
 		display: none;
+	}
+
+	/* Fallback tanpa JavaScript: panel tetap dapat diakses. */
+	html.no-js .menu-toggle,
+	html.no-js .icon-button[data-simpel-dark-toggle] {
+		display: none !important;
+	}
+
+	@media (max-width: 767.98px) {
+		html.no-js .mobile-navigation,
+		html.no-js .mobile-navigation[hidden] {
+			display: block !important;
+			max-height: none;
+		}
 	}
 
 	.mobile-nav-list {
@@ -424,7 +442,7 @@
 	}
 
 	.entry-content {
-		@apply leading-[1.75];
+		@apply leading-[1.75] break-words;
 	}
 
 	/* Lebar baca yang nyaman di halaman singular. */
@@ -493,16 +511,22 @@
 		@apply max-w-full;
 	}
 
+	.entry-content .wp-block-table {
+		@apply max-w-full overflow-x-auto;
+	}
+
 	/* Paginasi */
 	.pagination {
 		@apply mt-12 flex flex-wrap items-center justify-center gap-2;
 	}
 
-	.pagination .page-numbers {
+	.pagination .page-numbers,
+	.pagination .post-page-numbers {
 		@apply inline-flex h-10 min-w-10 items-center justify-center rounded border border-line bg-canvas px-3 text-sm font-medium text-ink no-underline transition hover:border-accent hover:text-accent;
 	}
 
-	.pagination .page-numbers.current {
+	.pagination .page-numbers.current,
+	.pagination .post-page-numbers.current {
 		@apply border-accent bg-accent text-white;
 	}
 

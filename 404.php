@@ -41,7 +41,7 @@ get_header();
 					$simpel_recent->the_post();
 					?>
 					<li class="flex flex-wrap items-baseline justify-between gap-2 py-3">
-						<a class="font-medium text-contrast no-underline hover:text-accent" href="<?php the_permalink(); ?>"><?php the_title(); ?></a>
+						<a class="font-medium text-contrast no-underline hover:text-accent" href="<?php the_permalink(); ?>"><?php echo esc_html( get_the_title() ); ?></a>
 						<span class="text-xs text-muted"><?php echo esc_html( get_the_date() ); ?></span>
 					</li>
 				<?php endwhile; ?>

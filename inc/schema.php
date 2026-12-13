@@ -33,6 +33,10 @@ function simpel_print_schema() {
 		return;
 	}
 
+	if ( is_singular() && post_password_required() ) {
+		return;
+	}
+
 	$home    = home_url( '/' );
 	$site_id = $home . '#website';
 	$graph   = array();
@@ -135,7 +139,7 @@ function simpel_print_schema() {
 		'@graph'   => $graph,
 	);
 
-	$json = wp_json_encode( $data, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE );
+	$json = wp_json_encode( $data, JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT );
 
 	if ( ! $json ) {
 		return;
