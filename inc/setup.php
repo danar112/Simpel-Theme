@@ -185,9 +185,30 @@ function simpel_body_classes( $classes ) {
 		$classes[] = 'has-breadcrumb';
 	}
 
+	if ( simpel_get_option( 'enable_infinite_scroll' ) && ( is_archive() || is_home() || is_search() ) ) {
+		$classes[] = 'infinite-scroll-enabled';
+	}
+
 	return $classes;
 }
 add_filter( 'body_class', 'simpel_body_classes' );
+
+/**
+ * Tampilkan data atribut rest base dan posts per page di <body>.
+ *
+ * @return string
+ */
+function simpel_body_data_attrs() {
+	$attrs          = '';
+	$rest_base      = rest_url();
+	$posts_per_page = (int) simpel_get_option( 'posts_per_page', 6 );
+	$attrs          = sprintf(
+		' data-rest-base="%s" data-posts-per-page="%d"',
+		esc_attr( $rest_base ),
+		$posts_per_page
+	);
+	return $attrs;
+}
 
 /**
  * Apakah gambar termasuk thumbnail pertama pada daftar artikel.

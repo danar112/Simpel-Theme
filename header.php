@@ -15,7 +15,8 @@
 	<?php wp_head(); ?>
 </head>
 
-<body <?php body_class(); ?>>
+<body <?php body_class(); ?> data-rest-base="<?php echo esc_url( rest_url() ); ?>" data-posts-per-page="<?php echo (int) get_option( 'posts_per_page', 6 ); ?>">
+
 <?php wp_body_open(); ?>
 
 <a class="screen-reader-text" href="#main"><?php esc_html_e( 'Lewati ke konten', 'simpel' ); ?></a>

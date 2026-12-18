@@ -566,6 +566,16 @@ function simpel_customize_register( $wp_customize ) {
 		)
 	);
 
+	$wp_customize->add_control(
+		'footer_copyright',
+		array(
+			'label'       => __( 'Copyright', 'simpel' ),
+			'description' => __( 'Menggunakan {year} untuk tahun dan {site} untuk nama situs.', 'simpel' ),
+			'section'     => 'simpel_footer',
+			'type'        => 'textarea',
+		)
+	);
+
 	$wp_customize->add_setting(
 		'hero_background',
 		array(
@@ -655,6 +665,23 @@ function simpel_customize_register( $wp_customize ) {
 
 	// --- Footer.
 
+	$wp_customize->add_setting(
+		'show_copyright',
+		array(
+			'default'           => $defaults['show_copyright'],
+			'sanitize_callback' => 'simpel_sanitize_checkbox',
+		)
+	);
+
+	$wp_customize->add_control(
+		'show_copyright',
+		array(
+			'label'   => __( 'Tampilkan Copyright di Footer', 'simpel' ),
+			'section' => 'simpel_layout',
+			'type'    => 'checkbox',
+		)
+	);
+
 	$wp_customize->add_control(
 		'enable_top_bar',
 		array(
@@ -682,6 +709,23 @@ function simpel_customize_register( $wp_customize ) {
 			'active_callback' => function () {
 				return (bool) simpel_get_option( 'enable_top_bar' );
 			},
+		)
+	);
+
+	$wp_customize->add_setting(
+		'enable_infinite_scroll',
+		array(
+			'default'           => $defaults['enable_infinite_scroll'],
+			'sanitize_callback' => 'simpel_sanitize_checkbox',
+		)
+	);
+
+	$wp_customize->add_control(
+		'enable_infinite_scroll',
+		array(
+			'label'   => __( 'Aktifkan Infinite Scroll', 'simpel' ),
+			'section' => 'simpel_layout',
+			'type'    => 'checkbox',
 		)
 	);
 
