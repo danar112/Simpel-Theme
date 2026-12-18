@@ -38,13 +38,15 @@ $simpel_posts   = $simpel_is_grid ? 'grid gap-x-10 sm:grid-cols-2' : '';
 			</header>
 
 			<?php if ( have_posts() ) : ?>
-				<div class="<?php echo esc_attr( $simpel_posts ); ?>">
-					<?php
-					while ( have_posts() ) :
-						the_post();
-						get_template_part( 'template-parts/content/list-item' );
-					endwhile;
-					?>
+				<div class="entry-list" id="infinite-scroll-container">
+					<div class="<?php echo esc_attr( $simpel_posts ); ?>">
+						<?php
+						while ( have_posts() ) :
+							the_post();
+							get_template_part( 'template-parts/content/list-item' );
+						endwhile;
+						?>
+					</div>
 				</div>
 
 				<?php get_template_part( 'template-parts/components/pagination' ); ?>

@@ -731,6 +731,48 @@
 		@apply text-muted no-underline hover:text-accent;
 	}
 
+	/* Top Bar */
+	.top-bar {
+		@apply border-b border-line bg-surface text-sm;
+	}
+
+	.top-bar p {
+		@apply m-0;
+	}
+
+	.top-bar .flex a {
+		@apply no-underline hover:text-accent;
+	}
+
+	/* Hero Section */
+	.hero-header {
+		@apply mb-8 text-center;
+	}
+
+	.hero-title {
+		@apply mb-4 text-4xl sm:text-5xl font-bold leading-tight text-contrast no-underline;
+	}
+
+	.hero-description {
+		@apply mb-6 text-lg text-muted max-w-2xl mx-auto leading-relaxed;
+	}
+
+	/* Infinite Scroll Spinner */
+	.infinite-scroll-load-more.is-loading .spinner {
+		display: inline-block;
+		border: 2px solid var(--color-line);
+		border-top-color: var(--color-accent);
+		border-radius: 50%;
+		width: 16px;
+		height: 16px;
+		margin-right: 8px;
+		animation: spin 0.8s linear infinite;
+	}
+
+	@keyframes spin {
+		to { transform: rotate(360deg); }
+	}
+
 	/* Tata letak dengan sidebar */
 	.layout {
 		@apply grid gap-10;

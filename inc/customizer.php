@@ -218,7 +218,7 @@ function simpel_footer_text() {
  */
 function simpel_copyright_text() {
 	$defaults = simpel_option_defaults();
-	$text     = get_theme_mod( 'footer_copyright', $defaults['footer_text'] );
+	$text     = get_theme_mod( 'footer_copyright', '' );
 
 	if ( '' === trim( (string) $text ) ) {
 		$text = __( '© {year} {site}. Hak cipta dilindungi.', 'simpel' );
@@ -566,33 +566,94 @@ function simpel_customize_register( $wp_customize ) {
 		)
 	);
 
-	$wp_customize->add_control(
-		'footer_text',
+	$wp_customize->add_setting(
+		'hero_background',
 		array(
-			'label'       => __( 'Teks Footer', 'simpel' ),
-			'description' => __( 'Gunakan {year} untuk tahun dan {site} untuk nama situs.', 'simpel' ),
-			'section'     => 'simpel_footer',
-			'type'        => 'textarea',
-		)
-	);
-
-	$wp_customize->add_control(
-		'footer_copyright',
-		array(
-			'label'       => __( 'Copyright', 'simpel' ),
-			'description' => __( 'Menggunakan {year} untuk tahun dan {site} untuk nama situs.', 'simpel' ),
-			'section'     => 'simpel_footer',
-			'type'        => 'textarea',
+			'default'           => $defaults['hero_background'],
+			'sanitize_callback' => 'sanitize_hex_color',
 		)
 	);
 
 	$wp_customize->add_setting(
-		'enable_top_bar',
+		'hero_title',
 		array(
-			'default'           => $defaults['enable_top_bar'],
-			'sanitize_callback' => 'simpel_sanitize_checkbox',
+			'default'           => $defaults['hero_title'],
+			'sanitize_callback' => 'sanitize_text_field',
 		)
 	);
+
+	$wp_customize->add_setting(
+		'hero_description',
+		array(
+			'default'           => $defaults['hero_description'],
+			'sanitize_callback' => 'sanitize_text_field',
+		)
+	);
+
+	$wp_customize->add_setting(
+		'hero_button_text',
+		array(
+			'default'           => $defaults['hero_button_text'],
+			'sanitize_callback' => 'sanitize_text_field',
+		)
+	);
+
+	$wp_customize->add_setting(
+		'hero_button_url',
+		array(
+			'default'           => $defaults['hero_button_url'],
+			'sanitize_callback' => 'esc_url_raw',
+		)
+	);
+
+	$wp_customize->add_control(
+		'hero_background',
+		array(
+			'label'   => __( 'Hero Background Color', 'simpel' ),
+			'section' => 'simpel_colors',
+			'type'    => 'color',
+		)
+	);
+
+	$wp_customize->add_control(
+		'hero_title',
+		array(
+			'label'       => __( 'Hero Title', 'simpel' ),
+			'description' => __( 'Judul utama hero section.', 'simpel' ),
+			'section'     => 'simpel_colors',
+			'type'        => 'text',
+		)
+	);
+
+	$wp_customize->add_control(
+		'hero_description',
+		array(
+			'label'       => __( 'Hero Description', 'simpel' ),
+			'description' => __( 'Deskripsi singkat di bawah judul hero.', 'simpel' ),
+			'section'     => 'simpel_colors',
+			'type'        => 'textarea',
+		)
+	);
+
+	$wp_customize->add_control(
+		'hero_button_text',
+		array(
+			'label'   => __( 'Hero Button Text', 'simpel' ),
+			'section' => 'simpel_colors',
+			'type'    => 'text',
+		)
+	);
+
+	$wp_customize->add_control(
+		'hero_button_url',
+		array(
+			'label'   => __( 'Hero Button URL', 'simpel' ),
+			'section' => 'simpel_colors',
+			'type'    => 'url',
+		)
+	);
+
+	// --- Footer.
 
 	$wp_customize->add_control(
 		'enable_top_bar',

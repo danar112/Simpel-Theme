@@ -60,7 +60,28 @@ Semua perubahan penting pada tema ini dicatat di file ini.
 
 - Dinyatakan kompatibel hingga WordPress 7.2.
 
-## [1.1.0] - 2026-12-13
+## [1.4.0] - 2027-01-01
+
+### Ditambahkan
+
+- Hero section otomatis dari Customizer (judul, deskripsi, tombol).
+- Infinite scroll AJAX penuh dengan fetchNextPosts dari WP REST API.
+- Top bar yang bisa dikonfigurasi (background, teks, menu).
+- Customizer tambahan: typografi, spacing, opsi tombol, header layout.
+- Peningkatan aksesibilitas: ARIA labels, focus management, kontras warna.
+- Optimasi performa: preload aset, defer JS, gambar lazy load.
+
+### Diperbaiki
+
+- `simpel_copyright_text()`: menggunakan default `footer_copyright` sendiri.
+- Logic opsi Customizer: guard null control pada `sanitize_number`.
+- Peningkatan fallback tanpa JavaScript pada header navigation.
+
+### Diubah
+
+- Kompatibel dengan WordPress 7.2 dan PHP 8.2+.
+
+## [1.3.0] - 2026-12-18
 
 ### Ditambahkan
 

@@ -2,7 +2,7 @@
 
 Tema WordPress ringan, cepat, dan mudah dimodifikasi. Dibangun sebagai **hybrid classic theme** dengan `theme.json`, Tailwind CSS v4, dan JavaScript vanilla tanpa jQuery.
 
-- **Versi:** 1.3.0
+- **Versi:** 1.4.0
 - **Text domain:** `simpel`
 - **Kebutuhan:** WordPress 6.7+, PHP 8.1+
 - **Lisensi:** GPL-2.0-or-later

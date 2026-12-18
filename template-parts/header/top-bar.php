@@ -13,6 +13,7 @@ if ( ! simpel_get_option( 'enable_top_bar' ) ) {
 	<div class="container-page py-2">
 		<div class="flex flex-wrap items-center justify-between gap-2 text-sm text-muted">
 			<p class="m-0"><?php echo wp_kses_post( simpel_top_bar_text() ); ?></p>
+
 			<?php
 			if ( has_nav_menu( 'top' ) ) {
 				wp_nav_menu(
