@@ -48,13 +48,20 @@ function simpel_option_defaults() {
 		'show_copyright'         => true,
 		'enable_top_bar'         => false,
 		'top_bar_text'           => '',
+		'top_bar_background'     => '#f8fafc',
+		'top_bar_menu'           => 'none',
 		'hero_background'        => '#ffffff',
 		'hero_title'             => '',
 		'hero_description'       => '',
 		'hero_button_text'       => '',
 		'hero_button_url'        => '',
 		'enable_infinite_scroll' => false,
+		'show_social_share'      => true,
 		'show_header_search'     => true,
+		'container_padding'      => 20,
+		'body_font_size'         => 16,
+		'button_radius'          => 4,
+		'button_alignment'       => 'center',
 	);
 
 	return apply_filters( 'simpel_option_defaults', $defaults );
@@ -682,12 +689,139 @@ function simpel_customize_register( $wp_customize ) {
 		)
 	);
 
-	$wp_customize->add_control(
-		'enable_top_bar',
+	$wp_customize->add_setting(
+		'top_bar_background',
 		array(
-			'label'   => __( 'Aktifkan Top Bar', 'simpel' ),
+			'default'           => $defaults['top_bar_background'],
+			'sanitize_callback' => 'sanitize_hex_color',
+		)
+	);
+
+	$wp_customize->add_control(
+		'top_bar_background',
+		array(
+			'label'   => __( 'Latar Belakang Top Bar', 'simpel' ),
 			'section' => 'simpel_layout',
-			'type'    => 'checkbox',
+			'type'    => 'color',
+		)
+	);
+
+	$wp_customize->add_setting(
+		'top_bar_menu',
+		array(
+			'default'           => $defaults['top_bar_menu'],
+			'sanitize_callback' => 'simpel_sanitize_text',
+		)
+	);
+
+	$wp_customize->add_control(
+		'top_bar_menu',
+		array(
+			'label'   => __( 'Menu Top Bar', 'simpel' ),
+			'section' => 'simpel_layout',
+			'type'    => 'select',
+			'choices' => array(
+				'none'    => __( 'Tidak ada', 'simpel' ),
+				'primary' => __( 'Menu Utama', 'simpel' ),
+				'footer'  => __( 'Menu Footer', 'simpel' ),
+			),
+		)
+	);
+
+	$wp_customize->add_control(
+		'top_bar_text_color',
+		array(
+			'label'   => __( 'Warna Teks Top Bar', 'simpel' ),
+			'section' => 'simpel_colors',
+			'type'    => 'color',
+		)
+	);
+
+	$wp_customize->add_setting(
+		'container_padding',
+		array(
+			'default'           => $defaults['container_padding'],
+			'sanitize_callback' => 'simpel_sanitize_number',
+		)
+	);
+
+	$wp_customize->add_control(
+		'container_padding',
+		array(
+			'label'       => __( 'Padding Kontainer', 'simpel' ),
+			'section'     => 'simpel_layout',
+			'type'        => 'number',
+			'input_attrs' => array(
+				'min'  => 0,
+				'max'  => 200,
+				'step' => 1,
+			),
+		)
+	);
+
+	$wp_customize->add_setting(
+		'body_font_size',
+		array(
+			'default'           => $defaults['body_font_size'],
+			'sanitize_callback' => 'simpel_sanitize_number',
+		)
+	);
+
+	$wp_customize->add_control(
+		'body_font_size',
+		array(
+			'label'       => __( 'Ukuran Font Body', 'simpel' ),
+			'section'     => 'simpel_layout',
+			'type'        => 'number',
+			'input_attrs' => array(
+				'min'  => 12,
+				'max'  => 24,
+				'step' => 1,
+			),
+		)
+	);
+
+	$wp_customize->add_setting(
+		'button_radius',
+		array(
+			'default'           => $defaults['button_radius'],
+			'sanitize_callback' => 'simpel_sanitize_number',
+		)
+	);
+
+	$wp_customize->add_control(
+		'button_radius',
+		array(
+			'label'       => __( 'Radius Tombol', 'simpel' ),
+			'section'     => 'simpel_layout',
+			'type'        => 'number',
+			'input_attrs' => array(
+				'min'  => 0,
+				'max'  => 50,
+				'step' => 1,
+			),
+		)
+	);
+
+	$wp_customize->add_setting(
+		'button_alignment',
+		array(
+			'default'           => $defaults['button_alignment'],
+			'sanitize_callback' => 'simpel_sanitize_select',
+		)
+	);
+
+	$wp_customize->add_control(
+		'button_alignment',
+		array(
+			'label'   => __( 'Align Tombol', 'simpel' ),
+			'section' => 'simpel_layout',
+			'type'    => 'select',
+			'choices' => array(
+				'left'   => __( 'Kiri', 'simpel' ),
+				'center' => __( 'Tengah', 'simpel' ),
+				'right'  => __( 'Kanan', 'simpel' ),
+			),
 		)
 	);
 
@@ -741,6 +875,23 @@ function simpel_customize_register( $wp_customize ) {
 		'show_header_search',
 		array(
 			'label'   => __( 'Tampilkan Pencarian di Header', 'simpel' ),
+			'section' => 'simpel_layout',
+			'type'    => 'checkbox',
+		)
+	);
+
+	$wp_customize->add_setting(
+		'show_social_share',
+		array(
+			'default'           => $defaults['show_social_share'],
+			'sanitize_callback' => 'simpel_sanitize_checkbox',
+		)
+	);
+
+	$wp_customize->add_control(
+		'show_social_share',
+		array(
+			'label'   => __( 'Tampilkan Tombol Bagikan di Daftar Postingan', 'simpel' ),
 			'section' => 'simpel_layout',
 			'type'    => 'checkbox',
 		)

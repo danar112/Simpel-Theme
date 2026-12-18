@@ -47,6 +47,14 @@
 					</div>
 
 					<?php simpel_entry_tags(); ?>
+
+				<?php if ( simpel_get_option( 'show_social_share' ) ) : ?>
+					<div class="single-post-share mt-8">
+						<button type="button" class="share-btn" data-share-url="<?php echo esc_url( get_permalink() ); ?>" aria-label="Bagikan postingan">
+							<?php esc_html_e( 'Bagikan di media sosial', 'simpel' ); ?>
+						</button>
+					</div>
+				<?php endif; ?>
 				</article>
 
 				<?php if ( get_previous_post() || get_next_post() ) : ?>

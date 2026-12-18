@@ -1032,3 +1032,24 @@ html .woocommerce .button {
 
 /* Utilitas dimuat terakhir agar menang atas komponen kustom. */
 @import "tailwindcss/utilities.css";
+
+/* Container Padding */
+@supports (padding: max(1rem)) {
+	html {
+		padding: var(--wp--custom--container-padding, 20px);
+	}
+}
+
+/* Button Radius */
+.button,
+html button[type="submit"],
+html input[type="submit"] {
+	border-radius: var(--wp--custom--button-radius, 4px);
+}
+
+/* Button Alignment */
+.wp-block-button.align-left .wp-block-button__link,
+.wp-block-button.align-center .wp-block-button__link,
+.wp-block-button.align-right .wp-block-button__link {
+	text-align: var(--wp--custom--button-alignment, center);
+}

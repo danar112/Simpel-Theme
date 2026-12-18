@@ -34,4 +34,12 @@
 	<a class="post-list-more" href="<?php the_permalink(); ?>">
 		<?php esc_html_e( 'Baca selengkapnya', 'simpel' ); ?>
 	</a>
+
+	<?php if ( simpel_get_option( 'show_social_share' ) ) : ?>
+		<div class="post-list-share mt-2">
+			<button type="button" class="share-btn" data-share-url="<?php echo esc_url( get_permalink() ); ?>" aria-label="Bagikan postingan">
+				<?php esc_html_e( 'Bagikan', 'simpel' ); ?>
+			</button>
+		</div>
+	<?php endif; ?>
 </article>
