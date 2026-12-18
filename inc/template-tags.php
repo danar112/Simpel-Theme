@@ -105,6 +105,9 @@ function simpel_nav_fallback( $args = array() ) {
  */
 function simpel_reading_time( $post_id = null ) {
 	$post_id = $post_id ? $post_id : get_the_ID();
+	if ( ! $post_id ) {
+		return 1;
+	}
 	$content = strip_shortcodes( (string) get_post_field( 'post_content', $post_id ) );
 	$words   = str_word_count( wp_strip_all_tags( $content ) );
 
@@ -131,10 +134,11 @@ function simpel_post_meta( $context = 'archive' ) {
 	$author_name = trim( (string) get_the_author() );
 
 	if ( simpel_get_option( 'show_author' ) && '' !== $author_name ) {
-		$items[] = '<span class="meta-item">' . sprintf(
+		$author_id = get_the_author_meta( 'ID' );
+		$items[]   = '<span class="meta-item">' . sprintf(
 			/* translators: %s: nama penulis. */
 			esc_html__( 'oleh %s', 'simpel' ),
-			'<a class="author" href="' . esc_url( get_author_posts_url( (int) get_the_author_meta( 'ID' ) ) ) . '" rel="author">' . esc_html( $author_name ) . '</a>'
+			'<a class="author" href="' . esc_url( get_author_posts_url( $author_id ) ) . '" rel="author">' . esc_html( $author_name ) . '</a>'
 		) . '</span>';
 	}
 
@@ -150,7 +154,7 @@ function simpel_post_meta( $context = 'archive' ) {
 		}
 	}
 
-	if ( 'single' === $context && simpel_get_option( 'show_reading_time' ) ) {
+	if ( in_array( $context, array( 'single', 'archive' ), true ) && simpel_get_option( 'show_reading_time' ) ) {
 		$items[] = '<span class="meta-item">' . sprintf(
 			/* translators: %d: jumlah menit. */
 			esc_html__( '%d menit baca', 'simpel' ),

@@ -31,6 +31,8 @@ $simpel_sticky = simpel_get_option( 'sticky_header' ) ? ' is-sticky' : '';
 			if ( simpel_get_option( 'dark_mode' ) ) {
 				get_template_part( 'template-parts/components/dark-toggle' );
 			}
+
+			get_search_form();
 			?>
 
 			<button

@@ -11,7 +11,9 @@
 		<?php get_template_part( 'template-parts/footer/footer-widgets' ); ?>
 
 		<div class="footer-bottom">
-			<p class="m-0 text-center sm:text-left"><?php echo wp_kses_post( simpel_footer_text() ); ?></p>
+			<?php if ( simpel_get_option( 'show_copyright' ) ) : ?>
+				<p class="m-0 text-center sm:text-left"><?php echo wp_kses_post( simpel_copyright_text() ); ?></p>
+			<?php endif; ?>
 
 			<?php
 			if ( has_nav_menu( 'footer' ) ) {

@@ -45,6 +45,7 @@ function simpel_option_defaults() {
 		'show_featured_image' => true,
 		'footer_columns'      => 3,
 		'footer_text'         => '',
+		'show_copyright'      => true,
 	);
 
 	return apply_filters( 'simpel_option_defaults', $defaults );
@@ -164,10 +165,18 @@ function simpel_sanitize_select( $value, $setting ) {
  * @return int
  */
 function simpel_sanitize_number( $value, $setting ) {
-	$value       = absint( $value );
-	$input_attrs = $setting->manager->get_control( $setting->id )->input_attrs;
-	$min         = isset( $input_attrs['min'] ) ? $input_attrs['min'] : 0;
-	$max         = isset( $input_attrs['max'] ) ? $input_attrs['max'] : 2000;
+	$control = $setting->manager->get_control( $setting->id );
+
+	if ( is_null( $control ) || empty( $control->input_attrs ) ) {
+		$value = absint( $value );
+		$min   = 0;
+		$max   = 2000;
+	} else {
+		$value       = absint( $value );
+		$input_attrs = $control->input_attrs;
+		$min         = isset( $input_attrs['min'] ) ? $input_attrs['min'] : 0;
+		$max         = isset( $input_attrs['max'] ) ? $input_attrs['max'] : 2000;
+	}
 
 	return max( $min, min( $max, $value ) );
 }
@@ -180,6 +189,27 @@ function simpel_sanitize_number( $value, $setting ) {
 function simpel_footer_text() {
 	$defaults = simpel_option_defaults();
 	$text     = get_theme_mod( 'footer_text', $defaults['footer_text'] );
+
+	if ( '' === trim( (string) $text ) ) {
+		$text = __( '© {year} {site}. Hak cipta dilindungi.', 'simpel' );
+	}
+
+	$replacements = array(
+		'{year}' => wp_date( 'Y' ),
+		'{site}' => get_bloginfo( 'name' ),
+	);
+
+	return wp_kses_post( str_replace( array_keys( $replacements ), array_values( $replacements ), $text ) );
+}
+
+/**
+ * Teks copyright dengan placeholder.
+ *
+ * @return string
+ */
+function simpel_copyright_text() {
+	$defaults = simpel_option_defaults();
+	$text     = get_theme_mod( 'footer_copyright', $defaults['footer_text'] );
 
 	if ( '' === trim( (string) $text ) ) {
 		$text = __( '© {year} {site}. Hak cipta dilindungi.', 'simpel' );
@@ -499,11 +529,29 @@ function simpel_customize_register( $wp_customize ) {
 		)
 	);
 
+	$wp_customize->add_setting(
+		'footer_copyright',
+		array(
+			'default'           => '',
+			'sanitize_callback' => 'simpel_sanitize_html',
+		)
+	);
+
 	$wp_customize->add_control(
 		'footer_text',
 		array(
 			'label'       => __( 'Teks Footer', 'simpel' ),
 			'description' => __( 'Gunakan {year} untuk tahun dan {site} untuk nama situs.', 'simpel' ),
+			'section'     => 'simpel_footer',
+			'type'        => 'textarea',
+		)
+	);
+
+	$wp_customize->add_control(
+		'footer_copyright',
+		array(
+			'label'       => __( 'Copyright', 'simpel' ),
+			'description' => __( 'Menggunakan {year} untuk tahun dan {site} untuk nama situs.', 'simpel' ),
 			'section'     => 'simpel_footer',
 			'type'        => 'textarea',
 		)
