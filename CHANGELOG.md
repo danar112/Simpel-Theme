@@ -2,6 +2,25 @@
 
 Semua perubahan penting pada tema ini dicatat di file ini.
 
+## [1.2.0] - 2026-12-18
+
+### Ditambahkan
+
+- Form pencarian di header desktop (header actions).
+- Estimasi waktu baca tampil di tampilan arsip/daftar (bukan hanya single post).
+- Opsi Customizer `show_copyright` untuk mengontrol tampilan copyright di footer.
+- Fungsi `simpel_copyright_text()` dengan placeholder `{year}` dan `{site}`.
+
+### Diperbaiki
+
+- `simpel_sanitize_number()`: guard null control object (Customizer).
+- `simpel_reading_time()`: handle post ID 0 di luar loop.
+- `simpel_post_meta()`: author ID retrieval yang benar.
+
+### Diubah
+
+- Versi minimum WordPress 6.7+.
+
 ## [1.1.1] - 2026-12-13
 
 ### Diperbaiki
