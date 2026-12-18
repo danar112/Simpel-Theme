@@ -16,36 +16,45 @@ if ( ! defined( 'ABSPATH' ) ) {
  */
 function simpel_option_defaults() {
 	$defaults = array(
-		'accent_color'        => '#1e73be',
-		'light_base'          => '#ffffff',
-		'light_surface'       => '#f7f7f7',
-		'light_ink'           => '#222222',
-		'light_contrast'      => '#222222',
-		'light_muted'         => '#666666',
-		'light_line'          => '#e6e6e6',
-		'dark_base'           => '#0b1220',
-		'dark_surface'        => '#111a2c',
-		'dark_ink'            => '#cbd5e1',
-		'dark_contrast'       => '#f8fafc',
-		'dark_muted'          => '#94a3b8',
-		'dark_line'           => '#26344d',
-		'container_width'     => 1200,
-		'border_radius'       => 4,
-		'sidebar_position'    => 'right',
-		'sticky_header'       => true,
-		'show_breadcrumb'     => true,
-		'back_to_top'         => true,
-		'dark_mode'           => true,
-		'dark_mode_default'   => 'auto',
-		'archive_layout'      => 'list',
-		'show_date'           => true,
-		'show_author'         => true,
-		'show_category'       => true,
-		'show_reading_time'   => true,
-		'show_featured_image' => true,
-		'footer_columns'      => 3,
-		'footer_text'         => '',
-		'show_copyright'      => true,
+		'accent_color'           => '#1e73be',
+		'light_base'             => '#ffffff',
+		'light_surface'          => '#f7f7f7',
+		'light_ink'              => '#222222',
+		'light_contrast'         => '#222222',
+		'light_muted'            => '#666666',
+		'light_line'             => '#e6e6e6',
+		'dark_base'              => '#0b1220',
+		'dark_surface'           => '#111a2c',
+		'dark_ink'               => '#cbd5e1',
+		'dark_contrast'          => '#f8fafc',
+		'dark_muted'             => '#94a3b8',
+		'dark_line'              => '#26344d',
+		'container_width'        => 1200,
+		'border_radius'          => 4,
+		'sidebar_position'       => 'right',
+		'sticky_header'          => true,
+		'show_breadcrumb'        => true,
+		'back_to_top'            => true,
+		'dark_mode'              => true,
+		'dark_mode_default'      => 'auto',
+		'archive_layout'         => 'list',
+		'show_date'              => true,
+		'show_author'            => true,
+		'show_category'          => true,
+		'show_reading_time'      => true,
+		'show_featured_image'    => true,
+		'footer_columns'         => 3,
+		'footer_text'            => '',
+		'show_copyright'         => true,
+		'enable_top_bar'         => false,
+		'top_bar_text'           => '',
+		'hero_background'        => '#ffffff',
+		'hero_title'             => '',
+		'hero_description'       => '',
+		'hero_button_text'       => '',
+		'hero_button_url'        => '',
+		'enable_infinite_scroll' => false,
+		'show_header_search'     => true,
 	);
 
 	return apply_filters( 'simpel_option_defaults', $defaults );
@@ -223,6 +232,26 @@ function simpel_copyright_text() {
 	return wp_kses_post( str_replace( array_keys( $replacements ), array_values( $replacements ), $text ) );
 }
 
+/**
+ * Teks top bar dengan placeholder.
+ *
+ * @return string
+ */
+function simpel_top_bar_text() {
+	$defaults = simpel_option_defaults();
+	$text     = get_theme_mod( 'top_bar_text', $defaults['footer_text'] );
+
+	if ( '' === trim( (string) $text ) ) {
+		$text = __( '© {year} {site}. Hak cipta dilindungi.', 'simpel' );
+	}
+
+	$replacements = array(
+		'{year}' => wp_date( 'Y' ),
+		'{site}' => get_bloginfo( 'name' ),
+	);
+
+	return wp_kses_post( str_replace( array_keys( $replacements ), array_values( $replacements ), $text ) );
+}
 /**
  * Daftarkan pengaturan Customizer.
  *
@@ -554,6 +583,61 @@ function simpel_customize_register( $wp_customize ) {
 			'description' => __( 'Menggunakan {year} untuk tahun dan {site} untuk nama situs.', 'simpel' ),
 			'section'     => 'simpel_footer',
 			'type'        => 'textarea',
+		)
+	);
+
+	$wp_customize->add_setting(
+		'enable_top_bar',
+		array(
+			'default'           => $defaults['enable_top_bar'],
+			'sanitize_callback' => 'simpel_sanitize_checkbox',
+		)
+	);
+
+	$wp_customize->add_control(
+		'enable_top_bar',
+		array(
+			'label'   => __( 'Aktifkan Top Bar', 'simpel' ),
+			'section' => 'simpel_layout',
+			'type'    => 'checkbox',
+		)
+	);
+
+	$wp_customize->add_setting(
+		'top_bar_text',
+		array(
+			'default'           => $defaults['top_bar_text'],
+			'sanitize_callback' => 'simpel_sanitize_html',
+		)
+	);
+
+	$wp_customize->add_control(
+		'top_bar_text',
+		array(
+			'label'           => __( 'Teks Top Bar', 'simpel' ),
+			'description'     => __( 'Gunakan {year} untuk tahun dan {site} untuk nama situs.', 'simpel' ),
+			'section'         => 'simpel_layout',
+			'type'            => 'textarea',
+			'active_callback' => function () {
+				return (bool) simpel_get_option( 'enable_top_bar' );
+			},
+		)
+	);
+
+	$wp_customize->add_setting(
+		'show_header_search',
+		array(
+			'default'           => $defaults['show_header_search'],
+			'sanitize_callback' => 'simpel_sanitize_checkbox',
+		)
+	);
+
+	$wp_customize->add_control(
+		'show_header_search',
+		array(
+			'label'   => __( 'Tampilkan Pencarian di Header', 'simpel' ),
+			'section' => 'simpel_layout',
+			'type'    => 'checkbox',
 		)
 	);
 }

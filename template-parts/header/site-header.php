@@ -28,11 +28,9 @@ $simpel_sticky = simpel_get_option( 'sticky_header' ) ? ' is-sticky' : '';
 
 		<div class="header-actions">
 			<?php
-			if ( simpel_get_option( 'dark_mode' ) ) {
-				get_template_part( 'template-parts/components/dark-toggle' );
+			if ( simpel_get_option( 'show_header_search' ) ) {
+				get_search_form();
 			}
-
-			get_search_form();
 			?>
 
 			<button

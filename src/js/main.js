@@ -5,6 +5,7 @@ import '../css/main.css';
 import { initDarkMode } from './dark-mode.js';
 import { initNavigation } from './navigation.js';
 import { initBackToTop } from './back-to-top.js';
+import { initInfiniteScroll } from './infinite-scroll.js';
 
 /**
  * Jalankan semua modul setelah DOM siap.
@@ -15,6 +16,7 @@ function init() {
 	initDarkMode();
 	initNavigation();
 	initBackToTop();
+	initInfiniteScroll();
 }
 
 if ( document.readyState === 'loading' ) {

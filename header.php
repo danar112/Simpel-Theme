@@ -21,6 +21,11 @@
 <a class="screen-reader-text" href="#main"><?php esc_html_e( 'Lewati ke konten', 'simpel' ); ?></a>
 
 <div id="page" class="flex min-h-screen flex-col">
+	<?php
+	if ( simpel_get_option( 'enable_top_bar' ) ) {
+		get_template_part( 'template-parts/header/top-bar' );
+	}
+	?>
 	<?php get_template_part( 'template-parts/header/site-header' ); ?>
 
 	<main id="main" class="flex-1" tabindex="-1">
